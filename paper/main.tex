@@ -592,7 +592,7 @@ We have resolved both clauses of Distler-Eick Conjecture~I (\cite[Section~2]{DE1
 \section{Supplementary Verification Artifacts and Lean~4.36.0 Inventory}
 \label{sec:appendix}
 
-All mathematical proofs in Sections~\ref{sec:prelim} to~\ref{sec:disproof} are independent of computer assistance; in particular, the explicit integer congruences for $A_1, A_2, A_3$ and the Gaussian congruence $P^T H P = 2 I_2$ are directly checkable by hand. As supplementary reproducibility materials, the MIT-licensed companion repository at \url{https://github.com/lluiseriksson/distler-eick-coclass-resolution} provides exact finite-range Python scripts, a high-precision numerical diagnostic, a test suite, and a Lean~4.36.0 (\texttt{Init}-only) module formalizing $27$ supporting arithmetic and matrix certificates, normalized to Unix LF line endings via \texttt{.gitattributes} and accompanied by a \texttt{SHA256SUMS} manifest and GitHub Actions workflow. The execution outcomes reported below summarize the author's verification runs on that companion repository and cannot be verified solely from the manuscript source without retrieving the repository.
+All mathematical proofs in Sections~\ref{sec:prelim} to~\ref{sec:disproof} are independent of computer assistance; in particular, the explicit integer congruences for $A_1, A_2, A_3$ and the Gaussian congruence $P^T H P = 2 I_2$ are directly checkable by hand. As supplementary reproducibility materials, the MIT-licensed companion repository at \url{https://github.com/lluiseriksson/distler-eick-coclass-resolution} provides exact finite-range Python scripts, a high-precision numerical diagnostic, a test suite, and a Lean~4.36.0 (\texttt{Init}-only) module formalizing $27$ supporting arithmetic and matrix certificates, normalized to Unix LF line endings via \texttt{.gitattributes} and accompanied by a \texttt{SHA256SUMS} manifest and GitHub Actions workflow. The supplementary suite targets Python~3.12 (standard library only for \texttt{verify\_zero\_float.py} and \texttt{check\_tex\_parity.py}; \texttt{mpmath} for \texttt{hp\_check.py}; \texttt{pytest} for \texttt{tests/test\_coclass.py}) and Lean~4.36.0 (\texttt{Init} only, zero external packages). The execution outcomes reported below summarize the author's verification runs on that companion repository and cannot be verified solely from the manuscript source without retrieving the repository.
 
 \subsection{Supplementary Scripts, Commands, and Covered Finite Ranges}
 \label{sec:app-scripts}
@@ -604,7 +604,7 @@ Table~\ref{tab:repro} lists each supplementary module, its exact command-line in
 \scriptsize
 \caption{Supplementary verification suite in \texttt{lluiseriksson/distler-eick-coclass-resolution}: commands and finite ranges checked.}
 \label{tab:repro}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{6.1cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{5.7cm} @{}}
 \toprule
 Artifact & Exact Command & Exact Finite Range and Scope Checked \\
 \midrule
