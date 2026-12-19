@@ -1,0 +1,29 @@
+import CoclassResolution
+
+#print axioms CoclassResolution.uniform_bound_r0
+#print axioms CoclassResolution.uniform_bound_r1
+#print axioms CoclassResolution.uniform_bound_r2
+#print axioms CoclassResolution.uniform_bound_r3
+#print axioms CoclassResolution.uniform_bound_pos
+#print axioms CoclassResolution.coclass_zero_union
+#print axioms CoclassResolution.quotient_square_vanishes_threshold
+#print axioms CoclassResolution.quotient_square_fails_at_j3
+#print axioms CoclassResolution.coclass2_comm_normalize
+#print axioms CoclassResolution.coclass2_noncomm_normalize
+#print axioms CoclassResolution.gaussian_congruence_H_to_2I2
+#print axioms CoclassResolution.gaussian_det_P
+#print axioms CoclassResolution.sum_sq_zero_int
+#print axioms CoclassResolution.sum_sq_anisotropic_mod3
+#print axioms CoclassResolution.sum_sq_anisotropic_mod7
+#print axioms CoclassResolution.hyperbolic_isotropic_witness
+#print axioms CoclassResolution.signature_pair_injective
+#print axioms CoclassResolution.det_square_class_even
+#print axioms CoclassResolution.integer_congruence_A1
+#print axioms CoclassResolution.integer_congruence_A2
+#print axioms CoclassResolution.integer_congruence_A3
+#print axioms CoclassResolution.det_A1_eq_1
+#print axioms CoclassResolution.det_A2_eq_2
+#print axioms CoclassResolution.det_A3_eq_3
+#print axioms CoclassResolution.det_P1_eq_neg4
+#print axioms CoclassResolution.det_P2_eq_neg2
+#print axioms CoclassResolution.det_P3_eq_1
