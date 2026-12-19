@@ -11,7 +11,7 @@
   linkcolor=blue,
   citecolor=blue,
   urlcolor=blue,
-  pdftitle={Finiteness and Field Dependence of Maximal Infinite Paths in Coclass Graphs of Finite Nilpotent Semigroups: Complete Resolution of Distler-Eick Conjecture I},
+  pdftitle={Finiteness and Field Dependence of Maximal Infinite Paths in Coclass Graphs of Finite Nilpotent Semigroups},
   pdfauthor={Lluis Eriksson}
 }
 
@@ -41,7 +41,7 @@
 \newcommand{\spanK}{\operatorname{span}_K}
 \newcommand{\chark}{\operatorname{char}}
 
-\title{Finiteness and Field Dependence of Maximal Infinite Paths in Coclass Graphs of Finite Nilpotent Semigroups:\\ Complete Resolution of Distler-Eick Conjecture~I}
+\title{Finiteness and Field Dependence of Maximal Infinite Paths\\ in Coclass Graphs of Finite Nilpotent Semigroups}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -49,65 +49,74 @@
 \maketitle
 
 \begin{abstract}
-In their foundational work introducing coclass theory for finite nilpotent semigroups via contracted semigroup algebras (\emph{J.~Algebra} 373, 2013, 491-501), Distler and Eick defined for each coclass $r \in \N_0 = \{0,1,2,\dots\}$ and each field $K$ the directed coclass graph $\G_{r,K}$ of isomorphism types of contracted semigroup algebras $KS$ of finite nilpotent semigroups $S$ of coclass $r$, and formulated Conjecture~I asserting two statements: (1)~for every $r \in \N_0$ and every field $K$, the graph $\G_{r,K}$ has only finitely many maximal infinite paths; and (2)~the number $|\PP(r,K)|$ of maximal infinite paths in $\G_{r,K}$ depends on $r$ but not on $K$.
+In their coclass theory for finite nilpotent semigroups via contracted semigroup algebras (\emph{J.~Algebra} 373, 2013, 491-501), Distler and Eick defined for each coclass $r \in \N_0 = \{0,1,2,\dots\}$ and each field $K$ a directed coclass graph $\G_{r,K}$ on isomorphism types of contracted semigroup algebras $KS$ of finite nilpotent semigroups $S$ of coclass $r$, and formulated Conjecture~I: (1)~for every $r \in \N_0$ and every field $K$, $\G_{r,K}$ has only finitely many maximal infinite paths; and (2)~the number $|\PP(r,K)|$ of maximal infinite paths depends on $r$ but not on $K$.
 
-We give a complete, unconditional resolution of both clauses of Distler-Eick Conjecture~I across all $r \in \N_0$ and all fields $K$. First, we prove a canonical tail-decomposition and split-extension structure theorem showing that every infinite residually nilpotent semigroup $S$ of coclass $r$ obtained as an inverse limit along a maximal infinite path decomposes as $S \setminus \{0_S\} = \{x^k : k \ge 1\} \sqcup U$ with $|U| = r$, and its contracted semigroup algebra splits canonically as $KS = I_K \ltimes J$, where $I_K \cong xK[x]$ and $J = \Ann_{KS}(x^{r+1})$ is an $r$-dimensional nilpotent two-sided ideal whose structure constants in a canonical basis lie in $\{-2,-1,0,1\}$ and are determined by a finite combinatorial datum. This unconditionally proves Clause~(1) for every $r \in \N_0$ and every field $K$, with the explicit field-independent bound $|\PP(r,K)| \le (r+1)^{r^2+3r}$. Second, we prove a base-change monotonicity theorem: for every $r \in \N_0$ and every field extension $K \subseteq L$, tensoring finite quotients with $L$ induces a surjection $\Phi_{K \to L} : \PP(r,K) \to \PP(r,L)$, whence $|\PP(r,L)| \le |\PP(r,K)|$. Third, we prove that Clause~(2) holds for $r = 2$ (confirming the Distler-Eick Section~7 conjecture that $|\PP(2,K,2)| = 5$ and hence $|\PP(2,K)| = 6$ for every field $K$ of arbitrary characteristic), completing the range $r \in \{0,1,2\}$ where field independence holds. Fourth, we disprove Clause~(2) for every integer $r \ge 3$: for every $r \ge 3$ and every field $K$ with $\chark(K) \ne 2$ and $-1 \notin (K^\times)^2$ (including $\Q$, $\R$, and $\F_q$ with $q \equiv 3 \pmod 4$), we construct explicit coclass-$r$ zero-union semigroups giving $|\PP(r,K(\sqrt{-1}))| \le |\PP(r,K)| - 1 < |\PP(r,K)|$, separated at every finite quotient level $j \ge 4$. Moreover, we prove unbounded divergence $|\PP(r,\R)| - |\PP(r,\C)| \ge \lfloor (r-1)/2 \rfloor$ for all $r \ge 3$, rational-versus-real separation $|\PP(r,\Q)| - |\PP(r,\R)| \ge 2$ for all $r \ge 5$ and $|\PP(r,\Q)| - |\PP(r,\R)| \ge \pi(P)$ for every odd integer $P \ge 3$ and every $r \ge 2P + 3$, and finite-field separation $|\PP(r,\F_{q^2})| < |\PP(r,\F_q)|$ for every odd prime power $q = p^f$ with $f$ odd and every $r \ge 2\lfloor (n_p + 1)/2 \rfloor + 3$, where $n_p$ is the least positive quadratic non-residue modulo $p$. All main theorems are proved self-containedly by hand; exact finite-range arithmetic checks, 50-digit cross-checks, and a Pure-Init Lean~4.36.0 formalization of supporting algebraic certificates are documented in Appendix~A.
+We resolve both clauses of Conjecture~I across all $r \in \N_0$ and all fields $K$. First, we prove a tail-decomposition and split-extension structure theorem: every infinite residually nilpotent semigroup $S$ of coclass $r$ obtained as an inverse limit along a maximal infinite path admits a generator $x \in S \setminus S^2$ such that $S \setminus \{0_S\} = \{x^k : k \ge 1\} \sqcup U$ with $|U| = r$, yielding a split extension $KS = I_K \ltimes J$, where $I_K = \spanK\{x^k : k \ge 1\} \cong xK[x]$ depends on the choice of $x$ and $J$ is the intrinsic $r$-dimensional nilpotent ideal consisting of all nilpotent elements of $KS$. In the resulting basis of $J$, all structure constants lie in $\{-2,-1,0,1\}$ and are determined by a finite datum on $U$. This proves Clause~(1) for every $r \in \N_0$ and every field $K$, with the field-independent bound $|\PP(r,K)| \le (r+1)^{r^2+3r}$. Second, we prove base-change monotonicity: for every $r \in \N_0$ and every field extension $K \subseteq L$, extension of scalars induces a surjection $\Phi_{K \to L} : \PP(r,K) \to \PP(r,L)$, whence $|\PP(r,L)| \le |\PP(r,K)|$. Third, we prove that $|\PP(2,K,2)| = 5$ and $|\PP(2,K)| = 6$ for every field $K$ of arbitrary characteristic (confirming the Distler-Eick Section~7 conjecture), establishing Clause~(2) for $r \in \{0,1,2\}$. Fourth, we disprove Clause~(2) for every integer $r \ge 3$: for every $r \ge 3$ and every field $K$ with $\chark(K) \ne 2$ and $-1 \notin (K^\times)^2$ (including $\Q$, $\R$, and $\F_q$ with $q \equiv 3 \pmod 4$), we obtain $|\PP(r,K(\sqrt{-1}))| \le |\PP(r,K)| - 1 < |\PP(r,K)|$. Moreover, $|\PP(r,\R)| - |\PP(r,\C)| \ge \lfloor (r-1)/2 \rfloor$ for all $r \ge 3$; $|\PP(r,\Q)| - |\PP(r,\R)| \ge 2$ for all $r \ge 5$ and $|\PP(r,\Q)| - |\PP(r,\R)| \ge \pi(N)$ for every odd integer $N \ge 3$ and every $r \ge 2N + 3$; and $|\PP(r,\F_{q^2})| < |\PP(r,\F_q)|$ for every odd prime power $q = p^f$ with $f$ odd and every $r \ge 2\lfloor (n_p + 1)/2 \rfloor + 3$, where $n_p$ is the least positive quadratic non-residue modulo $p$. All main results are proved without computer assistance; supplementary finite-range computational scripts and Lean~4.36.0 certificates are documented in Appendix~\ref{sec:appendix}.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Coclass theory, initiated for finite $p$-groups by Leedham-Green and Newman~\cite{LN80} and developed systematically in~\cite{LGM02}, organizes nilpotent algebraic structures by the difference between size (or dimension) and nilpotency class. Distler~\cite{Dis14} introduced the analogous coclass invariant for finite nilpotent semigroups and classified all finite nilpotent semigroups of coclass $0$, $1$, and $2$. A semigroup $S$ with zero $0_S$ is \emph{nilpotent} if $S^{c+1} = \{0_S\}$ for some $c \in \N_0 = \{0,1,2,\dots\}$; the least such $c$ is the \emph{nilpotency class} $\cl(S)$, and if $S$ is finite with $n = |S| - 1$ nonzero elements, its \emph{coclass} is $\cc(S) = n - \cl(S)$.
+Coclass theory, introduced for finite $p$-groups by Leedham-Green and Newman~\cite{LN80} and developed systematically in~\cite{LGM02}, organizes nilpotent algebraic objects by the difference between order (or dimension) and nilpotency class. Distler~\cite{Dis14} defined coclass for finite nilpotent semigroups and classified those of coclass $0$, $1$, and $2$. A semigroup $S$ with zero $0_S$ is \emph{nilpotent} if $S^{c+1} = \{0_S\}$ for some $c \in \N_0 = \{0,1,2,\dots\}$; the least such $c$ is the \emph{nilpotency class} $\cl(S)$, and if $S$ is finite with $n = |S| - 1$ nonzero elements, its \emph{coclass} is $\cc(S) = n - \cl(S)$.
 
-Direct coclass graphs on finite nilpotent semigroups fail to have finite width already at coclass $1$~\cite[Section~9]{DE13}. To recover structural regularity, Distler and Eick~\cite{DE13} passed from a finite nilpotent semigroup $S$ to its \emph{contracted semigroup algebra} $KS = K[S]/(K \cdot 0_S)$ over a field $K$. Because $\dim_K(KS) = |S| - 1$ and $(KS)^k = \spanK(S^k \setminus \{0_S\})$ for every $k \ge 1$, the algebra $KS$ has the exact same class $\cl(KS) = \cl(S)$ and coclass $\cc(KS) = \dim_K(KS) - \cl(KS) = \cc(S)$ as $S$. For each $r \in \N_0$ and each field $K$, Distler and Eick~\cite{DE13} defined the directed coclass graph $\G_{r,K}$ whose vertices are the isomorphism classes of contracted semigroup algebras $KS$ of finite nilpotent semigroups $S$ of coclass $r$, with a directed edge $A \to B$ whenever $B / B^{\cl(B)} \cong A$. Every connected component of $\G_{r,K}$ is a rooted tree whose root has dimension at most $2r$, so $\G_{r,K}$ consists of finitely many rooted trees~\cite[Section~2]{DE13}. A \emph{maximal infinite path} in $\G_{r,K}$ is an infinite directed path $A_1 \to A_2 \to \dots$ starting at a root $A_1$ of $\G_{r,K}$. We denote by $\PP(r,K)$ the set of all maximal infinite paths in $\G_{r,K}$.
+Direct coclass graphs on finite nilpotent semigroups fail to have finite width already at coclass $1$~\cite[Section~9]{DE13}. Distler and Eick~\cite{DE13} therefore passed from a finite nilpotent semigroup $S$ to its \emph{contracted semigroup algebra} $KS = K[S]/(K \cdot 0_S)$ over a field $K$. Because $\dim_K(KS) = |S| - 1$ and $(KS)^k = \spanK(S^k \setminus \{0_S\})$ for every $k \ge 1$, the algebra $KS$ shares the class $\cl(KS) = \cl(S)$ and coclass $\cc(KS) = \dim_K(KS) - \cl(KS) = \cc(S)$ of $S$.
 
-Since minimal generator number $d(S) = |S \setminus S^2| = \dim_K(KS/(KS)^2)$ is preserved along edges of $\G_{r,K}$ and satisfies $1 \le d(S) \le r + 1$ (with $d(S) \ge 2$ whenever $r \ge 1$), the graph $\G_{r,K}$ decomposes into disjoint subgraphs $\G_{r,K,d}$ indexed by $d$, and $\PP(r,K) = \bigsqcup_{d=1}^{r+1} \PP(r,K,d)$, where $\PP(r,K,d)$ denotes the set of maximal infinite paths in $\G_{r,K,d}$.
+We state the class-zero convention explicitly so that all graph, edge, and generator-number definitions are unambiguous. A finite nilpotent semigroup $S$ has class $\cl(S) = 0$ if and only if $S = Z_1 = \{0_S\}$ (the one-element zero semigroup), which has coclass $0$, minimal generator number $d(Z_1) = |Z_1 \setminus Z_1^2| = 0$, and zero contracted algebra $K Z_1 = \{0\}$. Every finite nilpotent semigroup of coclass $r \ge 1$ has positive class $\cl(S) \ge 1$. For each $r \in \N_0$ and each field $K$, the directed coclass graph $\G_{r,K}$~\cite{DE13} has vertices corresponding to the isomorphism classes of contracted semigroup algebras $KS$ of finite nilpotent semigroups $S$ of coclass $r$, with a directed edge $A \to B$ whenever $\cl(B) \ge 1$ and $B / B^{\cl(B)} \cong A$. (Thus no edge enters $K Z_1 = \{0\}$, while in $\G_{0,K}$ there is an edge $K Z_1 \to K Z_2$, where $Z_2$ is the two-element zero semigroup of class $1$ and coclass $0$, because $(K Z_2) / (K Z_2)^1 = \{0\} \cong K Z_1$.) Every connected component of $\G_{r,K}$ is a rooted tree whose root has dimension at most $2r$, so $\G_{r,K}$ consists of finitely many rooted trees~\cite[Section~2]{DE13}. A \emph{maximal infinite path} in $\G_{r,K}$ is an infinite directed path $\gamma = (A_1 \to A_2 \to \dots)$ starting at a root $A_1$ of $\G_{r,K}$. We denote by $\PP(r,K)$ the set of all maximal infinite paths in $\G_{r,K}$.
 
-In~\cite[Section~2]{DE13}, Distler and Eick proposed Conjecture~I as the foundation of coclass theory for finite nilpotent semigroups:
+For every finite nilpotent semigroup $S$ of positive class $\cl(S) \ge 1$, the minimal generator number $d(S) = |S \setminus S^2| = \dim_K(KS/(KS)^2)$ satisfies $1 \le d(S) \le r + 1$ (and $2 \le d(S) \le r + 1$ whenever $r \ge 1$, since $d(S) = 1$ forces $|S^k \setminus S^{k+1}| = 1$ for all $1 \le k \le \cl(S)$ and hence $r = 0$). Whenever $A \to B$ is an edge in $\G_{r,K}$ with $\cl(A) \ge 1$, one has $\cl(B) \ge 2$ and hence $B^{\cl(B)} \subseteq B^2$, so $d(A) = d(B)$. For every $r \ge 1$, all vertices of $\G_{r,K}$ have positive class, so $\G_{r,K}$ decomposes as the disjoint union $\bigsqcup_{d=2}^{r+1} \G_{r,K,d}$ according to minimal generator number $d$, and correspondingly $\PP(r,K) = \bigsqcup_{d=2}^{r+1} \PP(r,K,d)$, where $\PP(r,K,d)$ is the set of maximal infinite paths in $\G_{r,K,d}$. At $r = 0$, the unique root $K Z_1$ has $d = 0$ and all remaining vertices have $d = 1$; we set $\PP(0,K,1) := \PP(0,K)$.
+
+For an infinite semigroup $S$ with zero $0_S$, we say that $S$ is \emph{residually nilpotent} if $\bigcap_{k \ge 1} S^k = \{0_S\}$, and \emph{finitely generated as a semigroup with zero} if there is a finite subset $X \subseteq S \setminus \{0_S\}$ such that every nonzero element of $S$ is a product of elements of $X$ (equivalently, $S \setminus S^2$ is finite and generates all of $S \setminus \{0_S\}$). For such $S$, its \emph{coclass} is defined by
+\[
+\cc(S) := \lim_{k \to \infty} \cc(S / S^k) = \sum_{k=1}^{\infty} \bigl(|S^k \setminus S^{k+1}| - 1\bigr) \in \N_0 \cup \{\infty\}.
+\]
+We write $I_K := x K[x]$ for the non-unital polynomial ideal of polynomials with zero constant term, $L_K$ for the $1$-dimensional $K$-algebra with zero multiplication ($L_K \cong K Z_2$), and $M_{K,r} := I_K \oplus L_K^{\oplus r}$ for each $r \in \N_0$ (with the convention that an empty direct sum $L_K^{\oplus 0}$ is omitted).
+
+In~\cite[Section~2]{DE13}, Distler and Eick posed Conjecture~I as the foundation of coclass theory for finite nilpotent semigroups:
 
 \medskip
 \noindent\textbf{Distler-Eick Conjecture~I (\cite[Section~2]{DE13}).}
 \emph{Let $r \in \N_0$ and let $K$ be an arbitrary field. Then (1)~the graph $\G_{r,K}$ has only finitely many maximal infinite paths, and (2)~the number of such paths depends on $r$ but not on $K$.}
 \medskip
 
-Distler and Eick~\cite{DE13} proved that $|\PP(0,K)| = 1$ (Section~5), $|\PP(1,K)| = 1$ (Section~6), and $|\PP(r,K,r+1)| = 1$ (Section~4) for every $r \in \N_0$ and every field $K$. On the basis of computational experiments over prime fields $\F_p$ ($p \le 23$) up to order $12$, they further conjectured in~\cite[Section~7]{DE13} that for every field $K$ the subgraph $\G_{2,K,2}$ has exactly $5$ maximal infinite paths (described by five explicit presentations) and hence $|\PP(2,K)| = 6$. At coclass $r = 3$, they inspected $\G_{3,\F_p,2}$ for $p \le 23$ up to order $17$ and examined $\G_{3,K,3}$ up to order $12$ exclusively for $K = \F_2$~\cite[Section~8]{DE13}, observing $21$ apparent maximal infinite paths ($5$ commutative) in $\G_{3,\F_2,3}$. (Distler and Eick also formulated periodicity conjectures Conjectures~II and~III and an annihilator-extension question in~\cite[Sections~2 and~3]{DE13}; those further questions lie outside the scope of the present paper, which resolves Conjecture~I and the Section~7 coclass-$2$ conjecture in full.)
+Distler and Eick~\cite{DE13} established $|\PP(0,K)| = 1$ (Section~5), $|\PP(1,K)| = 1$ (Section~6), and $|\PP(r,K,r+1)| = 1$ (Section~4) for every $r \in \N_0$ and every field $K$. Based on finite computations over prime fields $\F_p$ ($p \le 23$) up to order $12$, they conjectured in~\cite[Section~7]{DE13} that for every field $K$ the subgraph $\G_{2,K,2}$ has $5$ maximal infinite paths (described by five explicit presentations) and hence $|\PP(2,K)| = 6$. At coclass $r = 3$, they examined $\G_{3,\F_p,2}$ for $p \le 23$ up to order $17$ and $\G_{3,K,3}$ up to order $12$ exclusively for $K = \F_2$~\cite[Section~8]{DE13}, reporting $21$ apparent maximal infinite paths ($5$ commutative) in $\G_{3,\F_2,3}$. (Distler and Eick also stated periodicity Conjectures~II and~III and an annihilator-extension question in~\cite[Sections~2 and~3]{DE13}; those further questions lie outside the scope of this paper.)
 
 \subsection{Summary of Main Results}
 \label{sec:summary}
 
-We resolve both clauses of Distler-Eick Conjecture~I unconditionally across all coclasses $r \in \N_0$ and all fields $K$, establishing that Clause~(1) holds universally whereas Clause~(2) holds for $r \in \{0,1,2\}$ and fails for every $r \ge 3$:
+We resolve both clauses of Distler-Eick Conjecture~I across all $r \in \N_0$ and all fields $K$, proving that Clause~(1) holds for all $r \in \N_0$ and all $K$, whereas Clause~(2) holds for $r \in \{0,1,2\}$ and fails for every $r \ge 3$:
 
 \begin{enumerate}
-\item \textbf{Canonical Tail Decomposition and Split-Extension Structure (Theorem~\ref{thm:structure}).}
-For every $r \in \N_0$, every field $K$, and every maximal infinite path $P \in \PP(r,K)$, an inverse-limit semigroup $S$ realizing $P$ (in the sense that $KS / (KS)^{c_j + 1} \cong A_j$ along $P$) admits a generator $x \in S \setminus S^2$ such that $x^k \in S^k \setminus S^{k+1}$ for all $k \ge 1$ and $S^k \setminus S^{k+1} = \{x^k\}$ for all $k \ge r + 1$. Setting $U := (S \setminus \{0_S\}) \setminus \{x^k : k \ge 1\}$, we have $|U| = r$, $U \subseteq S \setminus S^{r+1}$, and a canonical vector-space and ideal decomposition $KS = I_K \ltimes J$, where $I_K = \spanK\{x^k : k \ge 1\} \cong xK[x]$ and $J = \{a \in KS : a x^{r+1} = 0\} = \{a \in KS : x^{r+1} a = 0\}$ is an $r$-dimensional nilpotent two-sided ideal with $J^{r+1} = 0$ and left/right $x$-multiplication operators satisfying $L_x^r = R_x^r = 0$. In the canonical basis $\{\tilde{u} : u \in U\}$ of $J$, every structure constant lies in $\{-2,-1,0,1\}$ and is completely determined by a finite datum $(L_x, R_x, P, \eta)$ on the $r$-element set $U$.
+\item \textbf{Tail Decomposition and Split-Extension Structure (Theorem~\ref{thm:structure}).}
+For every $r \in \N_0$, every field $K$, and every maximal infinite path $\gamma \in \PP(r,K)$, an inverse-limit semigroup $S$ realizing $\gamma$ admits a generator $x \in S \setminus S^2$ such that $x^k \in S^k \setminus S^{k+1}$ for all $k \ge 1$ and $S^k \setminus S^{k+1} = \{x^k\}$ for all $k \ge r + 1$. Setting $U := (S \setminus \{0_S\}) \setminus \{x^k : k \ge 1\}$, we have $|U| = r$, $U \subseteq S \setminus S^{r+1}$, and a split-extension decomposition $KS = I_K \ltimes J$, where $I_K = \spanK\{x^k : k \ge 1\} \cong xK[x]$ depends on the choice of $x$, while $J$ is the intrinsic $r$-dimensional nilpotent two-sided ideal of all nilpotent elements of $KS$, satisfying $J = \{a \in KS : a x^{r+1} = 0\} = \{a \in KS : x^{r+1} a = 0\}$, $J^{r+1} = 0$, and $L_x^r = R_x^r = 0$. In the $x$-dependent basis $\{\tilde{u} : u \in U\}$ of $J$, all structure constants lie in $\{-2,-1,0,1\}$ and are determined by a finite datum $(\lambda, \rho, \mu, \eta)$ on $U$. As a direct corollary, we also obtain a short self-contained proof of $|\PP(r,K,r+1)| = 1$ (Corollary~\ref{cor:maxgen}).
 
-\item \textbf{Unconditional Proof of Conjecture~I, Clause~(1) (Theorem~\ref{thm:finiteness}).}
-For every $r \in \N_0$ and every field $K$, the set $\PP(r,K)$ of maximal infinite paths in $\G_{r,K}$ is finite and obeys the explicit field-independent upper bound
+\item \textbf{Proof of Conjecture~I, Clause~(1) (Theorem~\ref{thm:finiteness}).}
+For every $r \in \N_0$ and every field $K$, the set $\PP(r,K)$ is finite and satisfies the field-independent upper bound
 \[
 |\PP(r,K)| \le (r+1)^{r^2 + 3r}.
 \]
 
 \item \textbf{Base-Change Monotonicity (Theorem~\ref{thm:monotonicity}).}
-For every $r \in \N_0$ and every field extension $K \subseteq L$, tensoring finite quotients with $L$ induces a well-defined surjection $\Phi_{K \to L} : \PP(r,K) \to \PP(r,L)$. Consequently $|\PP(r,L)| \le |\PP(r,K)|$, and whenever $t \ge 2$ pairwise distinct paths in $\PP(r,K)$ map to the same path in $\PP(r,L)$, one has $|\PP(r,K)| - |\PP(r,L)| \ge t - 1$.
+For every $r \in \N_0$ and every field extension $K \subseteq L$, extension of scalars induces a surjection $\Phi_{K \to L} : \PP(r,K) \to \PP(r,L)$ preserving minimal generator number on positive-class components. Hence $|\PP(r,L)| \le |\PP(r,K)|$, and whenever $t \ge 2$ pairwise distinct paths in $\PP(r,K)$ have the same image under $\Phi_{K \to L}$, one has $|\PP(r,K)| - |\PP(r,L)| \ge t - 1$.
 
-\item \textbf{Exact Classification at Coclass $r = 2$ (Theorem~\ref{thm:coclass2}).}
-For every field $K$ of arbitrary characteristic, $|\PP(2,K,2)| = 5$ (given explicitly by the five presentations conjectured in Distler and Eick~\cite[Section~7]{DE13}, separated at every finite quotient level $j \ge 4$) and $|\PP(2,K,3)| = 1$, hence $|\PP(2,K)| = 6$ for every field $K$. Combined with~\cite[Sections~5 and~6]{DE13}, Clause~(2) of Conjecture~I holds for all $r \in \{0,1,2\}$.
+\item \textbf{Classification at Coclass $r = 2$ (Theorem~\ref{thm:coclass2}).}
+For every field $K$ of arbitrary characteristic, $|\PP(2,K,2)| = 5$ (given by the five presentations conjectured in~\cite[Section~7]{DE13}, separated at every finite quotient level $j \ge 4$) and $|\PP(2,K,3)| = 1$, hence $|\PP(2,K)| = 6$ for every field $K$. Combined with~\cite[Sections~5 and~6]{DE13} (and the immediate $r \in \{0,1\}$ consequences of Theorem~\ref{thm:structure}), Clause~(2) holds for all $r \in \{0,1,2\}$.
 
-\item \textbf{Complete Disproof of Conjecture~I, Clause~(2) for Every $r \ge 3$ and Quantitative Separation Laws (Theorem~\ref{thm:disproof}).}
-Clause~(2) fails for every integer $r \ge 3$. Specifically, using coclass-$r$ zero-union semigroups $S_M^{(r)} = (\N,+) \sqcup_0 T_M \sqcup_0 Z_{r-m}$ attached to nonsingular symmetric $0$-$1$ matrices $M$ of size $m \le r - 1$ (whose finite quotients $K(S_M^{(r)}/(S_M^{(r)})^j)$ are classified at every level $j \ge 4$ by the projective congruence class of $M$ via the canonical subspace $V(A) = \{v \in A : v A^2 = 0\}$):
+\item \textbf{Disproof of Conjecture~I, Clause~(2) for Every $r \ge 3$ and Quantitative Separation Bounds (Theorem~\ref{thm:disproof}).}
+Clause~(2) fails for every integer $r \ge 3$. Using coclass-$r$ zero-union semigroups $S_M^{(r)} = (\N,+) \sqcup_0 T_M \sqcup_0 Z_{r-m}$ attached to symmetric $0$-$1$ matrices $M \in \{0,1\}^{m \times m}$ ($2 \le m \le r - 1$) that are nonsingular over $K$, Proposition~\ref{prop:congruence} shows that for fixed $r$ and $m$, projective congruence of $M$ is a complete isomorphism invariant of the finite quotients $K(Q_j(M;r))$ at every level $j \ge 4$ (and of the paths $P_K(M;r) \in \PP(r,K,r)$). This yields:
 \begin{enumerate}
-\item[(a)] \emph{Sharp threshold ($r \ge 3$):} for every $r \ge 3$ and every field $K$ with $\chark(K) \ne 2$ and $-1 \notin (K^\times)^2$ (including $\Q$, $\R$, and $\F_q$ for every prime power $q \equiv 3 \pmod 4$), the pair $(M_1, M_2) = (I_2, H)$ yields distinct maximal infinite paths in $\PP(r,K,r)$ (separated at every level $j \ge 4$) that coalesce over $K(\sqrt{-1})$, so $|\PP(r, K(\sqrt{-1}))| \le |\PP(r,K)| - 1 < |\PP(r,K)|$.
-\item[(b)] \emph{Unbounded real-versus-complex divergence ($r \ge 3$):} for every $r \ge 3$, the $\lfloor (r-1)/2 \rfloor + 1$ block-diagonal matrices $M_{r,s} = H^{\oplus s} \oplus I_{r-1-2s}$ ($0 \le s \le \lfloor (r-1)/2 \rfloor$) yield pairwise distinct paths in $\PP(r,\R,r)$ that coalesce to a single path in $\PP(r,\C,r)$, giving $|\PP(r,\R)| - |\PP(r,\C)| \ge \lfloor (r-1)/2 \rfloor$.
-\item[(c)] \emph{Rational-versus-real and odd-prime finite-field separation ($r \ge 5$ and $r \ge 2P+3$):} for every $r \ge 5$, three explicit $4 \times 4$ symmetric $0$-$1$ matrices $A_1, A_2, A_3$ of common real signature $(2,2)$ and determinants $1, 2, 3$ yield $|\PP(r,\Q)| - |\PP(r,\R)| \ge 2$; for every odd integer $P \ge 3$ and every $r \ge 2P + 3$, $\pi(P) + 1$ explicit $(2P+2) \times (2P+2)$ symmetric $0$-$1$ matrices of common real signature $(P+1, P+1)$ and determinants $\{1\} \cup \{p \le P : p \text{ prime}\}$ yield $|\PP(r,\Q)| - |\PP(r,\R)| \ge \pi(P)$; and for every finite field $\F_q$ with $q = p^f$, $p$ an odd prime and $f$ odd, letting $n_p \in \{2,\dots,p-1\}$ be the least positive quadratic non-residue modulo $p$, we have $|\PP(r,\F_{q^2})| \le |\PP(r,\F_q)| - 1 < |\PP(r,\F_q)|$ for every $r \ge 2\lfloor (n_p + 1)/2 \rfloor + 3$.
+\item[(a)] \emph{Sharp threshold ($r \ge 3$):} for every $r \ge 3$ and every field $K$ with $\chark(K) \ne 2$ and $-1 \notin (K^\times)^2$ (including $\Q$, $\R$, and $\F_q$ with $q \equiv 3 \pmod 4$), the pair $(I_2, H)$ yields $|\PP(r, K(\sqrt{-1}))| \le |\PP(r,K)| - 1 < |\PP(r,K)|$.
+\item[(b)] \emph{Unbounded real-versus-complex divergence ($r \ge 3$):} for every $r \ge 3$, the $\lfloor (r-1)/2 \rfloor + 1$ matrices $M_{r,s} = H^{\oplus s} \oplus I_{r-1-2s}$ ($0 \le s \le \lfloor (r-1)/2 \rfloor$) yield $|\PP(r,\R)| - |\PP(r,\C)| \ge \lfloor (r-1)/2 \rfloor$.
+\item[(c)] \emph{Rational-versus-real separation ($r \ge 5$ and $r \ge 2N + 3$):} for every $r \ge 5$, three explicit $4 \times 4$ symmetric $0$-$1$ matrices $A_1, A_2, A_3$ of common real signature $(2,2)$ and determinants $1, 2, 3$ yield $|\PP(r,\Q)| - |\PP(r,\R)| \ge 2$; for every odd integer $N \ge 3$ and every $r \ge 2N + 3$, $\pi(N) + 1$ explicit $(2N+2) \times (2N+2)$ symmetric $0$-$1$ matrices of common real signature $(N+1, N+1)$ and determinants $\{1\} \cup \{p \le N : p \text{ prime}\}$ yield $|\PP(r,\Q)| - |\PP(r,\R)| \ge \pi(N)$.
+\item[(d)] \emph{Odd-prime finite-field separation:} for every finite field $\F_q$ with $q = p^f$, $p$ an odd prime and $f \ge 1$ odd, letting $n_p \in \{2,\dots,p-1\}$ be the least positive quadratic non-residue modulo $p$, we have $|\PP(r,\F_{q^2})| \le |\PP(r,\F_q)| - 1 < |\PP(r,\F_q)|$ for every $r \ge 2\lfloor (n_p + 1)/2 \rfloor + 3$.
 \end{enumerate}
 \end{enumerate}
 
-The paper is organized as follows. Section~\ref{sec:prelim} establishes the exact semigroup inverse-limit realization of maximal infinite paths and proves Theorem~\ref{thm:structure} and Theorem~\ref{thm:finiteness}. Section~\ref{sec:monotonicity} proves the base-change monotonicity Theorem~\ref{thm:monotonicity}. Section~\ref{sec:coclass2} proves the complete coclass-$2$ classification Theorem~\ref{thm:coclass2}. Section~\ref{sec:disproof} develops the canonical quadratic-form invariant on finite quotients at level $j \ge 4$ and proves Theorem~\ref{thm:disproof}, including an explanation of why Distler and Eick's $\F_2$-only computation at coclass $3$ did not detect field dependence. Section~\ref{sec:conclusion} summarizes the resolution, and Appendix~\ref{sec:appendix} documents all computational and Lean~4.36.0 verification artifacts.
+The main proofs rely only on elementary algebra together with four standard cited results: Distler's partition lemma~\cite[Lemma~2.1]{Dis14}, K\"onig's Lemma, Sylvester's Law of Inertia~\cite[Chapter~VIII]{Lam05}, and the odd-characteristic finite-field classification of nondegenerate symmetric bilinear forms~\cite[Chapter~II, Section~3]{Lam05}. No theorem in Sections~\ref{sec:prelim} to~\ref{sec:disproof} relies on computer assistance.
 
 \section{Tail Decomposition, Split Extensions, and Proof of Finiteness}
 \label{sec:prelim}
 
-Throughout the paper, every semigroup $S$ with zero has a designated absorbing element $0_S$ satisfying $0_S s = s 0_S = 0_S$ for all $s \in S$. For a finite nilpotent semigroup $M$ of class $c = \cl(M) \ge 1$, the Rees quotient $M / M^c$ collapses the ideal $M^c$ to a single zero element and identifies $M \setminus M^c$ bijectively with $(M / M^c) \setminus \{0\}$. We first record Distler's partition lemma~\cite[Lemma~2.1]{Dis14}, which holds for every finite nilpotent semigroup.
+For a finite nilpotent semigroup $M$ of positive class $c = \cl(M) \ge 1$, the Rees quotient $M / M^c$ collapses the ideal $M^c$ to zero and identifies $M \setminus M^c$ bijectively with $(M / M^c) \setminus \{0\}$. We recall Distler's partition lemma~\cite[Lemma~2.1]{Dis14}.
 
 \begin{lemma}[Distler~\cite{Dis14}, Lemma~2.1]
 \label{lem:distler21}
@@ -119,84 +128,95 @@ Let $M$ be a finite nilpotent semigroup of class $c \ge 1$. Then:
 \end{enumerate}
 \end{lemma}
 
-We now make completely precise the semigroup inverse-limit realization of an arbitrary maximal infinite path in $\G_{r,K}$, avoiding any conflation between contracted semigroup algebras (finite sums) and formal power-series completions.
+We now formalize the semigroup inverse-limit realization of an arbitrary maximal infinite path in $\G_{r,K}$, keeping the ordinary contracted semigroup algebra $KS$ (finite sums) distinct from its formal completion.
 
 \begin{proposition}[Inverse-Limit Semigroup Realization]
 \label{prop:invlim}
-Let $r \in \N_0$, let $K$ be an arbitrary field, and let $P = (A_1 \to A_2 \to \dots) \in \PP(r,K)$ be a maximal infinite path in $\G_{r,K}$ with $c_j := \cl(A_j) = c_1 + j - 1$ for all $j \ge 1$. Then there exists an infinite semigroup $S$ with zero $0_S$ such that:
+Let $r \in \N_0$, let $K$ be an arbitrary field, and let $\gamma = (A_1 \to A_2 \to \dots) \in \PP(r,K)$ be a maximal infinite path in $\G_{r,K}$ with $c_j := \cl(A_j) = c_1 + j - 1$ for all $j \ge 1$. Then there exists an infinite semigroup $S$ with zero $0_S$ such that:
 \begin{enumerate}
-\item[(i)] $S$ is residually nilpotent ($\bigcap_{k \ge 1} S^k = \{0_S\}$) and finitely generated, with $S / S^{c_j + 1} \cong M_j$ and $KS / (KS)^{c_j + 1} \cong K M_j \cong A_j$ for every $j \ge 1$, where each $M_j$ is a finite nilpotent semigroup of coclass $r$ and class $c_j$;
-\item[(ii)] for every $k \ge 1$, the layer $S^k \setminus S^{k+1}$ is nonempty and finite, satisfying $\sum_{k=1}^{\infty} (|S^k \setminus S^{k+1}| - 1) = r$;
+\item[(i)] $S$ is residually nilpotent ($\bigcap_{k \ge 1} S^k = \{0_S\}$) and finitely generated as a semigroup with zero, with $S / S^{c_j + 1} \cong M_j$ and $KS / (KS)^{c_j + 1} \cong K M_j \cong A_j$ for every $j \ge 1$, where each $M_j$ is a finite nilpotent semigroup of coclass $r$ and class $c_j$;
+\item[(ii)] for every $k \ge 1$, the layer $S^k \setminus S^{k+1}$ is nonempty and finite, and $\cc(S) = \sum_{k=1}^{\infty} (|S^k \setminus S^{k+1}| - 1) = r$;
 \item[(iii)] if $|S^\ell \setminus S^{\ell+1}| = 1$ for some $\ell \ge 1$, then $|S^k \setminus S^{k+1}| = 1$ for all $k \ge \ell$; in particular, $|S^k \setminus S^{k+1}| = 1$ for all $k \ge r + 1$;
 \item[(iv)] if $s = s_1 \cdots s_k \in S^k \setminus S^{k+1}$ with $k \ge 1$, then $s_i \cdots s_j \in S^{j-i+1} \setminus S^{j-i+2}$ for all $1 \le i \le j \le k$.
 \end{enumerate}
-Moreover, if two maximal infinite paths $P, P' \in \PP(r,K)$ admit inverse-limit semigroups $S, S'$ satisfying $KS \cong KS'$ as $K$-algebras, then $P = P'$.
+Moreover, if two maximal infinite paths $\gamma, \gamma' \in \PP(r,K)$ admit inverse-limit semigroups $S, S'$ satisfying $KS \cong KS'$ as $K$-algebras, then $\gamma = \gamma'$.
 \end{proposition}
 
 \begin{proof}
-For each $j \ge 1$, let $\mathcal{V}_j$ be the set of isomorphism classes of finite nilpotent semigroups $M$ of coclass $r$ with $KM \cong A_j$. Because $A_j$ is a vertex of $\G_{r,K}$ of dimension $n_j = r + c_j$, each $\mathcal{V}_j$ is nonempty and finite (as $|M| = n_j + 1$). If $T \in \mathcal{V}_{j+1}$, then $\cl(T) = \cl(KT) = c_{j+1} = c_j + 1$ and $K(T / T^{c_{j+1}}) \cong KT / (KT)^{c_{j+1}} \cong A_{j+1} / A_{j+1}^{c_{j+1}} \cong A_j$. Furthermore, since $\cc(T) = r$ and $\cc(T/T^{c_{j+1}}) = \cc(A_j) = r$, the formula
+For each $j \ge 1$, let $\mathcal{V}_j$ be the set of isomorphism classes of finite nilpotent semigroups $M$ of coclass $r$ with $KM \cong A_j$. Because $A_j$ is a vertex of $\G_{r,K}$ of dimension $n_j = r + c_j$, each $\mathcal{V}_j$ is nonempty and finite ($|M| = n_j + 1$). Since $c_{j+1} = c_j + 1 \ge 1$, every $T \in \mathcal{V}_{j+1}$ satisfies $\cl(T) = c_{j+1}$ and $K(T / T^{c_{j+1}}) \cong KT / (KT)^{c_{j+1}} \cong A_{j+1} / A_{j+1}^{c_{j+1}} \cong A_j$. From $\cc(T) = \cc(T/T^{c_{j+1}}) = r$, the identity
 \[
 \cc(T / T^{c_{j+1}}) = \bigl(|T| - 1 - |T^{c_{j+1}} \setminus \{0_T\}|\bigr) - (c_{j+1} - 1) = \cc(T) + 1 - |T^{c_{j+1}} \setminus \{0_T\}|
 \]
-forces $|T^{c_{j+1}} \setminus \{0_T\}| = 1$. Hence the directed graph on $\bigsqcup_{j \ge 1} \mathcal{V}_j$ with edges $T / T^{c_{j+1}} \to T$ is a finitely branching infinite forest with finitely many roots in $\mathcal{V}_1$. By K\"onig's Lemma, it contains an infinite path $M_1 \to M_2 \to \dots$ with $K M_j \cong A_j$ and Rees epimorphisms $\pi_j : M_{j+1} \to M_j$ collapsing the single nonzero element of $M_{j+1}^{c_{j+1}}$ to $0_{M_j}$ and mapping $M_{j+1} \setminus M_{j+1}^{c_{j+1}}$ bijectively onto $M_j \setminus \{0_{M_j}\}$.
+forces $|T^{c_{j+1}} \setminus \{0_T\}| = 1$. Hence the directed graph on $\bigsqcup_{j \ge 1} \mathcal{V}_j$ with edges $T / T^{c_{j+1}} \to T$ is a finitely branching infinite forest with finitely many roots in $\mathcal{V}_1$. By K\"onig's Lemma (applied after adjoining a single auxiliary root above $\mathcal{V}_1$), there exists an infinite path $M_1 \to M_2 \to \dots$ with $K M_j \cong A_j$ and Rees epimorphisms $\pi_j : M_{j+1} \to M_j$ collapsing the single nonzero element of $M_{j+1}^{c_{j+1}}$ to $0_{M_j}$ and mapping $M_{j+1} \setminus M_{j+1}^{c_{j+1}}$ bijectively onto $M_j \setminus \{0_{M_j}\}$.
 
-Let $S := \varprojlim (M_j, \pi_j)$ with coordinate projections $p_j : S \to M_j$ and zero element $0_S = (0_{M_1}, 0_{M_2}, \dots)$. Because each $\pi_j$ is bijective outside the preimage of $0_{M_j}$, every element $m \in M_j \setminus \{0_{M_j}\}$ lifts uniquely through $\pi_j, \pi_{j+1}, \dots$ to a coherent sequence in $S$. Thus $p_j : S \to M_j$ is surjective and restricts to a bijection from $S \setminus p_j^{-1}(0_{M_j})$ onto $M_j \setminus \{0_{M_j}\}$. We verify that $p_j^{-1}(0_{M_j}) = S^{c_j + 1}$: since $M_j^{c_j + 1} = \{0_{M_j}\}$, we have $S^{c_j + 1} \subseteq p_j^{-1}(0_{M_j})$. Conversely, let $s \in p_j^{-1}(0_{M_j})$. If $s = 0_S$, then $s = 0_S^{c_j + 1} \in S^{c_j + 1}$. If $s \ne 0_S$, let $j_0 > j$ be minimal with $s_{j_0} \ne 0_{M_{j_0}}$; then $\pi_{j_0 - 1}(s_{j_0}) = 0_{M_{j_0 - 1}}$ implies $s_{j_0} \in M_{j_0}^{c_{j_0}}$, where $c_{j_0} = c_j + (j_0 - j) \ge c_j + 1$. Writing $s_{j_0} = m_1 \cdots m_{c_{j_0}}$ in $M_{j_0}$ and lifting each $m_t$ to $a_t \in S$ via $p_{j_0}(a_t) = m_t$, we have $p_{j_0}(a_1 \cdots a_{c_{j_0}}) = s_{j_0} \ne 0_{M_{j_0}}$. Since $p_{j_0}$ is injective on $S \setminus p_{j_0}^{-1}(0_{M_{j_0}})$, it follows that $s = a_1 \cdots a_{c_{j_0}} \in S^{c_{j_0}} \subseteq S^{c_j + 1}$.
+Let $S := \varprojlim (M_j, \pi_j)$ with coordinate projections $p_j : S \to M_j$ and zero element $0_S = (0_{M_1}, 0_{M_2}, \dots)$. Because each $\pi_j$ is bijective outside the preimage of $0_{M_j}$, every $m \in M_j \setminus \{0_{M_j}\}$ lifts uniquely through $\pi_j, \pi_{j+1}, \dots$ to a coherent sequence in $S$. Thus $p_j : S \to M_j$ is surjective and maps $S \setminus p_j^{-1}(0_{M_j})$ bijectively onto $M_j \setminus \{0_{M_j}\}$. We show that $p_j^{-1}(0_{M_j}) = S^{c_j + 1}$. Since $M_j^{c_j + 1} = \{0_{M_j}\}$, we have $S^{c_j + 1} \subseteq p_j^{-1}(0_{M_j})$. Conversely, let $s \in p_j^{-1}(0_{M_j})$. If $s = 0_S$, then $s = 0_S^{c_j + 1} \in S^{c_j + 1}$. If $s \ne 0_S$, let $j_0 > j$ be minimal with $s_{j_0} \ne 0_{M_{j_0}}$; then $\pi_{j_0 - 1}(s_{j_0}) = 0_{M_{j_0 - 1}}$ implies $s_{j_0} \in M_{j_0}^{c_{j_0}}$ with $c_{j_0} = c_j + (j_0 - j) \ge c_j + 1$. Writing $s_{j_0} = m_1 \cdots m_{c_{j_0}}$ in $M_{j_0}$ and lifting each $m_t$ to $a_t \in S$ via $p_{j_0}(a_t) = m_t$, we have $p_{j_0}(a_1 \cdots a_{c_{j_0}}) = s_{j_0} \ne 0_{M_{j_0}}$. Injectivity of $p_{j_0}$ on $S \setminus p_{j_0}^{-1}(0_{M_{j_0}})$ forces $s = a_1 \cdots a_{c_{j_0}} \in S^{c_{j_0}} \subseteq S^{c_j + 1}$.
 
-Therefore $S / S^{c_j + 1} \cong M_j$ for all $j \ge 1$. Since $(KS)^k = \spanK(S^k \setminus \{0_S\})$, we immediately obtain $KS / (KS)^{c_j + 1} \cong K(S / S^{c_j + 1}) \cong K M_j \cong A_j$ for all $j \ge 1$. Moreover, $\bigcap_{k \ge 1} S^k = \bigcap_{j \ge 1} S^{c_j + 1} = \bigcap_{j \ge 1} p_j^{-1}(0_{M_j}) = \{0_S\}$, so $S$ is residually nilpotent. For any $k \ge 1$, choosing $j$ with $c_j \ge k + 1$ yields a bijection $p_j : S^k \setminus S^{k+1} \xrightarrow{\sim} M_j^k \setminus M_j^{k+1}$. Hence properties~(ii), (iii), and~(iv) follow directly from Lemma~\ref{lem:distler21} applied to $M_j$ for sufficiently large $j$: in particular, $\sum_{k=1}^{c_j} (|M_j^k \setminus M_j^{k+1}| - 1) = \cc(M_j) = r$ for all $j \ge 1$, and if $|S^{r+1} \setminus S^{r+2}| \ge 2$ then by the contrapositive of~(iii) we would have $|S^k \setminus S^{k+1}| \ge 2$ for every $1 \le k \le r + 1$, giving $\sum_{k=1}^{r+1}(|S^k \setminus S^{k+1}| - 1) \ge r + 1 > r$, a contradiction. Every element of $S \setminus \{0_S\}$ lies in some $S^k \setminus S^{k+1}$ and hence is a product of $k$ elements of the finite set $S \setminus S^2$, so $S$ is finitely generated.
+Consequently $S / S^{c_j + 1} \cong M_j$ for all $j \ge 1$. Since $(KS)^k = \spanK(S^k \setminus \{0_S\})$, we obtain $KS / (KS)^{c_j + 1} \cong K(S / S^{c_j + 1}) \cong K M_j \cong A_j$ for all $j \ge 1$. Moreover, $\bigcap_{k \ge 1} S^k = \bigcap_{j \ge 1} S^{c_j + 1} = \bigcap_{j \ge 1} p_j^{-1}(0_{M_j}) = \{0_S\}$, so $S$ is residually nilpotent. For any $k \ge 1$, choosing $j$ with $c_j \ge k + 1$ yields a bijection $p_j : S^k \setminus S^{k+1} \xrightarrow{\sim} M_j^k \setminus M_j^{k+1}$. Properties~(ii), (iii), and~(iv) therefore follow from Lemma~\ref{lem:distler21} applied to $M_j$ for sufficiently large $j$: in particular, $\sum_{k=1}^{c_j} (|M_j^k \setminus M_j^{k+1}| - 1) = \cc(M_j) = r$ for all $j \ge 1$, and if $|S^{r+1} \setminus S^{r+2}| \ge 2$ then the contrapositive of~(iii) yields $|S^k \setminus S^{k+1}| \ge 2$ for every $1 \le k \le r + 1$, giving $\sum_{k=1}^{r+1}(|S^k \setminus S^{k+1}| - 1) \ge r + 1 > r$, a contradiction. Every element of $S \setminus \{0_S\}$ lies in some $S^k \setminus S^{k+1}$ and hence is a product of $k$ elements of the finite set $S \setminus S^2$, so $S$ is finitely generated as a semigroup with zero.
 
-Finally, suppose $KS \cong KS'$ as $K$-algebras for inverse-limit semigroups $S, S'$ of maximal infinite paths $P, P' \in \PP(r,K)$. Then $KS / (KS)^k \cong KS' / (KS')^k$ for every $k \ge 1$. Taking any $k \ge \max(c_1, c'_1) + 1$, the unique vertex of class $k - 1$ on $P$ coincides with the unique vertex of class $k - 1$ on $P'$. Because every connected component of $\G_{r,K}$ is a rooted tree, two maximal paths sharing a vertex at arbitrarily large class must be identical, so $P = P'$.
+Finally, suppose $KS \cong KS'$ as $K$-algebras for inverse-limit semigroups $S, S'$ of maximal infinite paths $\gamma, \gamma' \in \PP(r,K)$. Then $KS / (KS)^k \cong KS' / (KS')^k$ for every $k \ge 1$. For any $k \ge \max(c_1, c'_1) + 1$, the unique vertex of class $k - 1$ on $\gamma$ coincides with the unique vertex of class $k - 1$ on $\gamma'$. Since every connected component of $\G_{r,K}$ is a rooted tree, two maximal paths sharing vertices at arbitrarily large class must coincide, so $\gamma = \gamma'$.
 \end{proof}
 
-We now prove our main structural theorem for all infinite residually nilpotent semigroups of finite coclass $r \in \N_0$.
+We now prove our main structural theorem for infinite residually nilpotent semigroups of finite coclass $r \in \N_0$. We carefully separate the intrinsic ideal $J$ from the generator-dependent complement $I_K$ and basis $\{\tilde{u} : u \in U\}$.
 
-\begin{theorem}[Canonical Tail Decomposition and Split-Extension Structure]
+\begin{theorem}[Tail Decomposition and Split-Extension Structure]
 \label{thm:structure}
 Let $r \in \N_0$, let $K$ be an arbitrary field, and let $S$ be an infinite semigroup with zero $0_S$ satisfying properties~\textup{(i) to (iv)} of Proposition~\ref{prop:invlim} for coclass $r$. Then:
 \begin{enumerate}
-\item[(a)] There exists a generator $x \in S \setminus S^2$ such that $x^k \in S^k \setminus S^{k+1}$ for every $k \ge 1$ and $S^k \setminus S^{k+1} = \{x^k\}$ for every $k \ge r + 1$. Defining $U := (S \setminus \{0_S\}) \setminus \{x^k : k \ge 1\}$, we have $|U| = r$ and $U \subseteq S \setminus S^{r+1}$.
-\item[(b)] For every $u \in U$, either $u x^{r+1} = x^{r+1} u = 0_S$ (in which case we set $\delta_u := 0$ and $\tilde{u} := u \in KS$), or there exists a unique integer $d(u) \ge 1$ such that $u x^{r+1} = x^{r+1} u = x^{r+1+d(u)}$ (in which case we set $\delta_u := 1$ and $\tilde{u} := u - x^{d(u)} \in KS$). Moreover, if $u \in S^k \setminus S^{k+1}$ and $\delta_u = 1$, then $d(u) \ge k$.
+\item[(a)] There exists an admissible generator $x \in S \setminus S^2$ such that $x^k \in S^k \setminus S^{k+1}$ for every $k \ge 1$ and $S^k \setminus S^{k+1} = \{x^k\}$ for every $k \ge r + 1$. Fixing any such $x$ and setting $U := (S \setminus \{0_S\}) \setminus \{x^k : k \ge 1\}$, we have $|U| = r$ and $U \subseteq S \setminus S^{r+1}$.
+\item[(b)] For every $u \in U$, either $u x^{r+1} = x^{r+1} u = 0_S$ (in which case we set $\delta_u := 0$, $d(u) := r + 1$, and $\tilde{u} := u \in KS$), or there exists a unique integer $d(u) \ge 1$ such that $u x^{r+1} = x^{r+1} u = x^{r+1+d(u)}$ (in which case we set $\delta_u := 1$ and $\tilde{u} := u - x^{d(u)} \in KS$). In both cases $d(u) \ge 1$, and if $u \in S^k \setminus S^{k+1}$ ($1 \le k \le r$), then $d(u) \ge k$.
 \item[(c)] Set $I_K := \spanK\{x^k : k \ge 1\} \subseteq KS$ and $J := \spanK\{\tilde{u} : u \in U\} \subseteq KS$. Then $I_K \cong xK[x]$ is a subalgebra, $KS = I_K \oplus J$ as $K$-vector spaces, and
 \[
-J = \{a \in KS : a x^{r+1} = 0\} = \{a \in KS : x^{r+1} a = 0\}.
+J = \{a \in KS : a x^{r+1} = 0\} = \{a \in KS : x^{r+1} a = 0\} = \{a \in KS : a \text{ is nilpotent}\}.
 \]
-In particular, $J$ is an $r$-dimensional two-sided ideal of $KS$ satisfying $J^{r+1} = 0$ and $x^{r+1} J = J x^{r+1} = 0$, so $KS = I_K \ltimes J$ is a split extension of $I_K$ by $J$.
-\item[(d)] Let $\pi_J : KS \to J$ be the linear projection along $I_K$ ($\pi_J(x^k) = 0$ for all $k \ge 1$, $\pi_J(w) = \tilde{w}$ for all $w \in U$, $\pi_J(0_S) = 0$), and define $L_x, R_x \in \operatorname{End}_K(J)$ by $L_x(a) := xa$ and $R_x(a) := ax$. Then $L_x^r = R_x^r = 0$, and for all $u, v \in U$:
+In particular, $J$ is an intrinsic $r$-dimensional two-sided ideal of $KS$ (independent of the choice of $x$) satisfying $J^{r+1} = 0$ and $x^r J = J x^r = 0$, and $KS = I_K \ltimes J$ is a split extension of $I_K$ by $J$ (with $x$-dependent complement $I_K$).
+\item[(d)] Let $\pi_J : KS \to J$ be the linear projection onto $J$ along $I_K$ ($\pi_J(x^k) = 0$ for all $k \ge 1$, $\pi_J(w) = \tilde{w}$ for all $w \in U$, $\pi_J(0_S) = 0$), and define $L_x, R_x \in \operatorname{End}_K(J)$ by $L_x(a) := xa$ and $R_x(a) := ax$. Then $L_x^r = R_x^r = 0$, and for all $u, v \in U$:
 \begin{align}
 x \tilde{u} &= L_x(\tilde{u}) = \pi_J(xu) \in \{0\} \cup \{\tilde{w} : w \in U\}, \label{eq:Lx} \\
 \tilde{u} x &= R_x(\tilde{u}) = \pi_J(ux) \in \{0\} \cup \{\tilde{w} : w \in U\}, \label{eq:Rx} \\
-\tilde{u} \tilde{v} &= \pi_J(uv) - \delta_u L_x^{d(u)}(\tilde{v}) - \delta_v R_x^{d(v)}(\tilde{u}), \label{eq:Jmult}
+\tilde{u} \tilde{v} &= \pi_J(uv) - \delta_u L_x^{d(u)}(\tilde{v}) - \delta_v R_x^{d(v)}(\tilde{u}). \label{eq:Jmult}
 \end{align}
-where by convention $\delta_u L_x^{d(u)}(\tilde{v}) = 0$ whenever $\delta_u = 0$ and $\delta_v R_x^{d(v)}(\tilde{u}) = 0$ whenever $\delta_v = 0$. Consequently, every structure constant of $KS = I_K \ltimes J$ in the basis $\{x^k : k \ge 1\} \cup \{\tilde{u} : u \in U\}$ lies in $\{-2,-1,0,1\}$.
+Consequently, every structure constant of $KS = I_K \ltimes J$ in the basis $\{x^k : k \ge 1\} \cup \{\tilde{u} : u \in U\}$ lies in $\{-2,-1,0,1\}$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(a) Set $m_0 := r + 1$. By Proposition~\ref{prop:invlim}(iii), for every $k \ge m_0$ there is a unique element $e_k \in S^k \setminus S^{k+1}$. Write $e_{m_0} = t_1 t_2 \cdots t_{m_0}$ with $t_1, \dots, t_{m_0} \in S \setminus S^2$. For any integer $k \ge m_0$, write $e_{k + m_0} = s_1 s_2 \cdots s_{k + m_0}$ with $s_i \in S \setminus S^2$. By Proposition~\ref{prop:invlim}(iv), every contiguous subproduct of length $m_0$ inside $s_1 \cdots s_{k + m_0}$ belongs to $S^{m_0} \setminus S^{m_0 + 1} = \{e_{m_0}\}$. Replacing the prefix $s_1 \cdots s_{m_0}$ by $t_1 \cdots t_{m_0}$ gives $e_{k + m_0} = t_1 t_2 \cdots t_{m_0} s_{m_0 + 1} \cdots s_{k + m_0}$. Next, the contiguous subproduct $t_2 \cdots t_{m_0} s_{m_0 + 1}$ of length $m_0$ must again equal $e_{m_0} = t_1 t_2 \cdots t_{m_0}$, giving $e_{k + m_0} = t_1^2 t_2 \cdots t_{m_0} s_{m_0 + 2} \cdots s_{k + m_0}$. Repeating this replacement $k$ times yields
+(a) Set $m_0 := r + 1$. By Proposition~\ref{prop:invlim}(iii), for every $k \ge m_0$ there is a unique element $e_k \in S^k \setminus S^{k+1}$. Write $e_{m_0} = t_1 t_2 \cdots t_{m_0}$ with $t_1, \dots, t_{m_0} \in S \setminus S^2$. For any integer $k \ge m_0$, write $e_{k + m_0} = s_1 s_2 \cdots s_{k + m_0}$ with $s_i \in S \setminus S^2$. By Proposition~\ref{prop:invlim}(iv), every contiguous subproduct of length $m_0$ inside $s_1 \cdots s_{k + m_0}$ belongs to $S^{m_0} \setminus S^{m_0 + 1} = \{e_{m_0}\}$. Replacing $s_1 \cdots s_{m_0}$ by $t_1 \cdots t_{m_0}$ gives $e_{k + m_0} = t_1 t_2 \cdots t_{m_0} s_{m_0 + 1} \cdots s_{k + m_0}$. Next, the contiguous subproduct $t_2 \cdots t_{m_0} s_{m_0 + 1}$ of length $m_0$ again equals $e_{m_0} = t_1 t_2 \cdots t_{m_0}$, giving $e_{k + m_0} = t_1^2 t_2 \cdots t_{m_0} s_{m_0 + 2} \cdots s_{k + m_0}$. Repeating this replacement $k$ times yields
 \[
 e_{k + m_0} = t_1^{k+1} t_2 \cdots t_{m_0} \in S^{k + m_0} \setminus S^{k + m_0 + 1}.
 \]
-Setting $x := t_1 \in S \setminus S^2$, the prefix $x^k$ of length $k$ in this factorization of $e_{k + m_0}$ lies in $S^k \setminus S^{k+1} = \{e_k\}$ by Proposition~\ref{prop:invlim}(iv), so $x^k = e_k$ for all $k \ge m_0 = r + 1$. Furthermore, for every $1 \le k \le r$, $x^k$ is a prefix of $x^{m_0} = e_{m_0} \in S^{m_0} \setminus S^{m_0 + 1}$, so again by Proposition~\ref{prop:invlim}(iv) we have $x^k \in S^k \setminus S^{k+1}$ for all $k \ge 1$. Because $S \setminus \{0_S\} = \bigsqcup_{k=1}^{\infty} (S^k \setminus S^{k+1})$ (by residual nilpotency), the powers $x, x^2, x^3, \dots$ are pairwise distinct and pick out exactly one element from each layer $S^k \setminus S^{k+1}$. Hence $U = (S \setminus \{0_S\}) \setminus \{x^k : k \ge 1\}$ satisfies $U \subseteq S \setminus S^{r+1}$ and $|U| = \sum_{k=1}^{\infty} (|S^k \setminus S^{k+1}| - 1) = r$.
+Setting $x := t_1 \in S \setminus S^2$, the prefix $x^k$ of length $k$ in this factorization lies in $S^k \setminus S^{k+1} = \{e_k\}$ by Proposition~\ref{prop:invlim}(iv), so $x^k = e_k$ for all $k \ge m_0 = r + 1$. For every $1 \le k \le r$, $x^k$ is a prefix of $x^{m_0} = e_{m_0} \in S^{m_0} \setminus S^{m_0 + 1}$, so again $x^k \in S^k \setminus S^{k+1}$ for all $k \ge 1$. Because $S \setminus \{0_S\} = \bigsqcup_{k=1}^{\infty} (S^k \setminus S^{k+1})$ by residual nilpotency, the powers $x, x^2, \dots$ are pairwise distinct and pick out one element from each layer $S^k \setminus S^{k+1}$. Hence $U = (S \setminus \{0_S\}) \setminus \{x^k : k \ge 1\}$ satisfies $U \subseteq S \setminus S^{r+1}$ and $|U| = \sum_{k=1}^{\infty} (|S^k \setminus S^{k+1}| - 1) = r$.
 
-(b) Let $u \in U$, and let $k \in \{1, \dots, r\}$ be the unique integer with $u \in S^k \setminus S^{k+1}$. Then $u x^{r+1}, x^{r+1} u \in S^{r+1+k} \subseteq S^{r+2} = \{0_S\} \cup \{x^m : m \ge r + 2\}$. Thus either $u x^{r+1} = 0_S$ or $u x^{r+1} = x^{r+1+d_L}$ for a unique integer $d_L \ge k \ge 1$, and similarly either $x^{r+1} u = 0_S$ or $x^{r+1} u = x^{r+1+d_R}$ for a unique integer $d_R \ge k \ge 1$. Associativity gives $(x^{r+1} u) x^{r+1} = x^{r+1} (u x^{r+1})$. Because the powers $x^m$ ($m \ge 1$) are pairwise distinct and nonzero, $x^{r+1} u = 0_S$ holds if and only if $u x^{r+1} = 0_S$, and when both are nonzero we have $x^{2r+2+d_R} = x^{2r+2+d_L}$, hence $d_R = d_L =: d(u) \ge k \ge 1$.
+(b) Let $u \in U$, and let $k \in \{1, \dots, r\}$ be the unique integer with $u \in S^k \setminus S^{k+1}$. Then $u x^{r+1}, x^{r+1} u \in S^{r+1+k} \subseteq S^{r+2} = \{0_S\} \cup \{x^m : m \ge r + 2\}$. Thus either $u x^{r+1} = 0_S$ or $u x^{r+1} = x^{r+1+d_L}$ for a unique integer $d_L \ge k \ge 1$, and either $x^{r+1} u = 0_S$ or $x^{r+1} u = x^{r+1+d_R}$ for a unique integer $d_R \ge k \ge 1$. Associativity gives $(x^{r+1} u) x^{r+1} = x^{r+1} (u x^{r+1})$. Since the powers $x^m$ ($m \ge 1$) are pairwise distinct and nonzero, $x^{r+1} u = 0_S$ holds if and only if $u x^{r+1} = 0_S$, and when both are nonzero we have $x^{2r+2+d_R} = x^{2r+2+d_L}$, hence $d_R = d_L =: d(u) \ge k \ge 1$. When both are zero, our convention $d(u) := r + 1$ also satisfies $d(u) > r \ge k \ge 1$.
 
-(c) Since $\{x^k : k \ge 1\} \sqcup U$ is a $K$-basis of $KS$ and each $\tilde{u} = u - \delta_u x^{d(u)}$ differs from $u$ by an element of $I_K$, the set $\{x^k : k \ge 1\} \cup \{\tilde{u} : u \in U\}$ is also a $K$-basis of $KS$, giving $KS = I_K \oplus J$ with $\dim_K(J) = |U| = r$. By~(b), every $u \in U$ satisfies
+(c) Since $\{x^k : k \ge 1\} \sqcup U$ is a $K$-basis of $KS$ and $\tilde{u} = u - \delta_u x^{d(u)}$ differs from $u$ by an element of $I_K$ (well-defined for all $u \in U$ since $d(u) \ge 1$), the set $\{x^k : k \ge 1\} \cup \{\tilde{u} : u \in U\}$ is a $K$-basis of $KS$, giving $KS = I_K \oplus J$ with $\dim_K(J) = r$. By~(b), every $u \in U$ satisfies
 \[
 \tilde{u} x^{r+1} = u x^{r+1} - \delta_u x^{r+1+d(u)} = 0, \qquad x^{r+1} \tilde{u} = x^{r+1} u - \delta_u x^{r+1+d(u)} = 0,
 \]
-so $J \subseteq \{a \in KS : a x^{r+1} = 0\} \cap \{a \in KS : x^{r+1} a = 0\}$. Conversely, if $a = \sum_{k \ge 1} c_k x^k + b \in KS$ with $b \in J$ satisfies $a x^{r+1} = 0$, then $\sum_{k \ge 1} c_k x^{k+r+1} = 0$; linear independence of $\{x^m : m \ge 1\}$ forces $c_k = 0$ for all $k \ge 1$, so $a = b \in J$. The same argument shows $x^{r+1} a = 0 \implies a \in J$. Therefore $J = \{a \in KS : a x^{r+1} = 0\} = \{a \in KS : x^{r+1} a = 0\}$. If $a \in J$ and $y \in KS$, then $(ya) x^{r+1} = y (a x^{r+1}) = 0$ and $x^{r+1} (ay) = (x^{r+1} a) y = 0$, proving that $J$ is a two-sided ideal of $KS$ with $x^{r+1} J = J x^{r+1} = 0$.
+so $J \subseteq \{a \in KS : a x^{r+1} = 0\} \cap \{a \in KS : x^{r+1} a = 0\}$. Conversely, if $a = \sum_{k \ge 1} c_k x^k + b \in KS$ with $b \in J$ satisfies $a x^{r+1} = 0$, then $\sum_{k \ge 1} c_k x^{k+r+1} = 0$, forcing $c_k = 0$ for all $k \ge 1$ and hence $a = b \in J$; symmetrically $x^{r+1} a = 0 \implies a \in J$. Therefore $J = \{a \in KS : a x^{r+1} = 0\} = \{a \in KS : x^{r+1} a = 0\}$. If $a \in J$ and $y \in KS$, then $(ya) x^{r+1} = y (a x^{r+1}) = 0$ and $x^{r+1} (ay) = (x^{r+1} a) y = 0$, so $J$ is a two-sided ideal of $KS$.
 
-To verify $J^{r+1} = 0$, first observe that $\bigcap_{m \ge 1} (KS)^m = \{0\}$: any nonzero $a = \sum_{s \in F} c_s s \in KS$ (with $F \subseteq S \setminus \{0_S\}$ finite and $c_s \ne 0$) has some $s_0 \in F$; since $\bigcap_{m \ge 1} S^m = \{0_S\}$, there exists $m$ with $s_0 \notin S^m$, whence $a \notin \spanK(S^m \setminus \{0_S\}) = (KS)^m$. Consider the descending chain $J \supseteq J^2 \supseteq \dots \supseteq J^{r+1}$ of finite-dimensional subspaces of $J$. If $J^{k+1} = J^k$ for some $1 \le k \le r$, then $J^k = J^m \subseteq (KS)^m$ for all $m \ge k$, so $J^k \subseteq \bigcap_{m \ge 1} (KS)^m = \{0\}$ and hence $J^{r+1} = 0$. Otherwise $\dim_K(J^k)$ strictly decreases at each step from $\dim_K(J) = r$, forcing $\dim_K(J^{r+1}) \le r - r = 0$, so $J^{r+1} = 0$.
-
-(d) If $r = 0$, then $J = \{0\}$ and all claims are vacuous. Assume $r \ge 1$. For the descending chain $J \supseteq L_x(J) \supseteq L_x^2(J) \supseteq \dots \supseteq L_x^r(J)$, note that $L_x^k(J) = x^k J \subseteq (KS)^{k+1}$. If $L_x^{k+1}(J) = L_x^k(J)$ for some $0 \le k \le r - 1$, then $L_x^k(J) = L_x^m(J) \subseteq (KS)^{m+1}$ for all $m \ge k$, so $L_x^k(J) \subseteq \bigcap_{m \ge 1} (KS)^m = \{0\}$ and hence $L_x^r(J) = 0$. Otherwise dimensions decrease strictly at each step from $\dim_K(J) = r$, forcing $\dim_K(L_x^r(J)) = 0$. Thus $L_x^r = 0$, and symmetrically $R_x^r = 0$.
-
-Since $J$ is a two-sided ideal, $x\tilde{u}, \tilde{u}x, \tilde{u}\tilde{v} \in J$, so each equals its own image under $\pi_J$. Because $\pi_J(I_K) = \{0\}$ and $\pi_J(w) = \tilde{w}$ for $w \in U$, we obtain
+Because $S^{r+1} = \{0_S\} \cup \{x^k : k \ge r + 1\}$, we have $(KS)^{r+1} = \spanK\{x^k : k \ge r + 1\} \subseteq I_K$. Since $J \subseteq KS$ is an ideal and $I_K \cap J = \{0\}$, we immediately obtain
 \[
-x\tilde{u} = \pi_J(x u - \delta_u x^{d(u)+1}) = \pi_J(xu) \in \{0\} \cup \{\tilde{w} : w \in U\},
+J^{r+1} \subseteq J \cap (KS)^{r+1} \subseteq J \cap I_K = \{0\},
 \]
-and likewise $\tilde{u}x = \pi_J(ux) \in \{0\} \cup \{\tilde{w} : w \in U\}$, establishing~\eqref{eq:Lx} and~\eqref{eq:Rx}. Moreover, for every integer $m \ge 1$ and every $v \in U$, $x^m \tilde{v} \in J$ implies $\pi_J(x^m v) = \pi_J(x^m \tilde{v} + \delta_v x^{m + d(v)}) = x^m \tilde{v} = L_x^m(\tilde{v})$, and similarly $\pi_J(u x^m) = R_x^m(\tilde{u})$. Expanding $\tilde{u}\tilde{v} = (u - \delta_u x^{d(u)})(v - \delta_v x^{d(v)})$ and applying $\pi_J$ kills the $I_K$-term $\delta_u \delta_v x^{d(u)+d(v)}$ and yields~\eqref{eq:Jmult}. Since each of $\pi_J(uv)$, $L_x^{d(u)}(\tilde{v})$, and $R_x^{d(v)}(\tilde{u})$ lies in $\{0\} \cup \{\tilde{w} : w \in U\}$, every coefficient of $\tilde{u}\tilde{v}$ in the basis $\{\tilde{w} : w \in U\}$ is a sum of one element of $\{0,1\}$ and two elements of $\{0,-1\}$, hence belongs to $\{-2,-1,0,1\}$.
+and similarly $x^r J \subseteq J \cap (KS)^{r+1} = \{0\}$ and $J x^r \subseteq J \cap (KS)^{r+1} = \{0\}$. In particular, every element of $J$ is nilpotent, while the quotient $KS / J \cong I_K \cong x K[x]$ is an integral domain (having no nonzero nilpotent elements). Thus $J$ is precisely the set of all nilpotent elements of $KS$, proving that $J$ is intrinsic and independent of the choice of $x$.
+
+(d) The identities $L_x^r = R_x^r = 0$ follow directly from $x^r J = J x^r = 0$ in~(c) (when $r = 0$, $J = \{0\}$ and $L_x^0 = R_x^0 = 0$ on $J$). Because $J$ is a two-sided ideal, $x\tilde{u}, \tilde{u}x, \tilde{u}\tilde{v} \in J$, so each equals its image under $\pi_J$. Using $\pi_J(I_K) = \{0\}$ and $\pi_J(w) = \tilde{w}$ ($w \in U$), we obtain
+\[
+x\tilde{u} = \pi_J(xu - \delta_u x^{d(u)+1}) = \pi_J(xu) \in \{0\} \cup \{\tilde{w} : w \in U\},
+\]
+and likewise $\tilde{u}x = \pi_J(ux) \in \{0\} \cup \{\tilde{w} : w \in U\}$, giving~\eqref{eq:Lx} and~\eqref{eq:Rx}. For any $m \ge 1$ and $v \in U$, $x^m \tilde{v} \in J$ implies $\pi_J(x^m v) = \pi_J(x^m \tilde{v} + \delta_v x^{m + d(v)}) = x^m \tilde{v} = L_x^m(\tilde{v})$, and similarly $\pi_J(u x^m) = R_x^m(\tilde{u})$. Expanding $\tilde{u}\tilde{v} = (u - \delta_u x^{d(u)})(v - \delta_v x^{d(v)})$ and applying $\pi_J$ kills the $I_K$-term $\delta_u \delta_v x^{d(u)+d(v)}$ and yields~\eqref{eq:Jmult} (note that all powers $L_x^{d(u)}$ and $R_x^{d(v)}$ are well-defined since $d(u), d(v) \ge 1$). Since each of $\pi_J(uv)$, $L_x^{d(u)}(\tilde{v})$, and $R_x^{d(v)}(\tilde{u})$ belongs to $\{0\} \cup \{\tilde{w} : w \in U\}$, every structure constant in the basis $\{x^k : k \ge 1\} \cup \{\tilde{u} : u \in U\}$ lies in $\{-2,-1,0,1\}$.
 \end{proof}
 
-\begin{theorem}[Unconditional Proof of Distler-Eick Conjecture~I, Clause~(1)]
+\begin{corollary}[Maximal-Generator Subgraph $\G_{r,K,r+1}$]
+\label{cor:maxgen}
+For every $r \in \N_0$ and every field $K$, $|\PP(r,K,r+1)| = 1$, with the unique maximal infinite path realized by $M_{K,r} = I_K \oplus L_K^{\oplus r}$.
+\end{corollary}
+
+\begin{proof}
+Let $\gamma \in \PP(r,K,r+1)$ and let $S$ be an inverse-limit semigroup realizing $\gamma$ via Proposition~\ref{prop:invlim}. Since $d(S) = |S \setminus S^2| = r + 1$, the first excess is $|S \setminus S^2| - 1 = r$, so Proposition~\ref{prop:invlim}(ii) forces $|S^k \setminus S^{k+1}| = 1$ for every $k \ge 2$. Choosing $x$ as in Theorem~\ref{thm:structure}(a), we have $S^2 = \{0_S\} \cup \{x^k : k \ge 2\}$ and $U \subseteq S \setminus S^2$. Hence every product of two elements of $S$ lies in $S^2$, which is annihilated by $\pi_J$. By Theorem~\ref{thm:structure}(d), $L_x = R_x = 0$ and $\tilde{u}\tilde{v} = 0$ for all $u, v \in U$, so $KS = I_K \oplus J \cong I_K \oplus L_K^{\oplus r} = M_{K,r}$. Conversely, the zero-union $(\N,+) \sqcup_0 Z_{r+1}$ realizes $M_{K,r}$ and gives a maximal infinite path in $\G_{r,K,r+1}$ (and at $r = 0$, $(\N,+)$ realizes $I_K = M_{K,0}$). By Proposition~\ref{prop:invlim}, $|\PP(r,K,r+1)| = 1$.
+\end{proof}
+
+\begin{theorem}[Proof of Distler-Eick Conjecture~I, Clause~(1)]
 \label{thm:finiteness}
 For every $r \in \N_0$ and every field $K$, the set $\PP(r,K)$ of maximal infinite paths in $\G_{r,K}$ is finite, with the field-independent upper bound
 \[
@@ -205,23 +225,23 @@ For every $r \in \N_0$ and every field $K$, the set $\PP(r,K)$ of maximal infini
 \end{theorem}
 
 \begin{proof}
-By Proposition~\ref{prop:invlim}, each maximal infinite path $P \in \PP(r,K)$ is realized by an inverse-limit semigroup $S$ of coclass $r$, and two paths whose inverse-limit semigroups have isomorphic contracted semigroup algebras over $K$ must coincide. Thus $|\PP(r,K)|$ is bounded above by the number of $K$-algebra isomorphism classes of $KS$ arising from Theorem~\ref{thm:structure}.
+By Proposition~\ref{prop:invlim}, each maximal infinite path $\gamma \in \PP(r,K)$ is realized by an inverse-limit semigroup $S$ of coclass $r$, and two paths whose inverse-limit semigroups have isomorphic contracted semigroup algebras over $K$ must coincide. Thus $|\PP(r,K)|$ is bounded above by the number of $K$-algebra isomorphism classes of $KS$ arising from Theorem~\ref{thm:structure}.
 
-Fix a standard $r$-element index set $U_0 = \{1, \dots, r\}$ and relabel $U$ bijectively by $U_0$. By Theorem~\ref{thm:structure}(c) and~(d), the multiplication of $KS = I_K \ltimes J$ on the basis $\{x^k : k \ge 1\} \cup \{\tilde{u}_1, \dots, \tilde{u}_r\}$ is completely determined by:
+Fix a standard $r$-element set $U_0 = \{1, \dots, r\}$ and relabel $U$ bijectively by $U_0$. By Theorem~\ref{thm:structure}(c) and~(d), the multiplication of $KS = I_K \ltimes J$ on the basis $\{x^k : k \ge 1\} \cup \{\tilde{u}_1, \dots, \tilde{u}_r\}$ is completely determined by:
 \begin{enumerate}
-\item[(1)] the left-action map $\lambda : U_0 \to U_0 \cup \{0\}$ encoding $x \tilde{u}_i = L_x(\tilde{u}_i)$ (at most $(r+1)^r$ choices);
-\item[(2)] the right-action map $\rho : U_0 \to U_0 \cup \{0\}$ encoding $\tilde{u}_i x = R_x(\tilde{u}_i)$ (at most $(r+1)^r$ choices);
-\item[(3)] the base-product map $\mu : U_0 \times U_0 \to U_0 \cup \{0\}$ encoding $\pi_J(u_i u_j)$ (at most $(r+1)^{r^2}$ choices);
-\item[(4)] the truncated shift map $\eta : U_0 \to \{0, 1, \dots, r\}$ defined by $\eta(i) := 0$ if $\delta_{u_i} = 0$ and $\eta(i) := \min(d(u_i), r)$ if $\delta_{u_i} = 1$ (at most $(r+1)^r$ choices).
+\item[(1)] $\lambda : U_0 \to U_0 \cup \{0\}$ encoding $x \tilde{u}_i = L_x(\tilde{u}_i)$ (at most $(r+1)^r$ choices);
+\item[(2)] $\rho : U_0 \to U_0 \cup \{0\}$ encoding $\tilde{u}_i x = R_x(\tilde{u}_i)$ (at most $(r+1)^r$ choices);
+\item[(3)] $\mu : U_0 \times U_0 \to U_0 \cup \{0\}$ encoding $\pi_J(u_i u_j)$ (at most $(r+1)^{r^2}$ choices);
+\item[(4)] $\eta : U_0 \to \{0, 1, \dots, r\}$ defined by $\eta(i) := 0$ if $\delta_{u_i} = 0$ and $\eta(i) := \min(d(u_i), r)$ if $\delta_{u_i} = 1$ (at most $(r+1)^r$ choices).
 \end{enumerate}
-Indeed, defining $T_0(M) := 0$ and $T_k(M) := M^k$ for $k \ge 1$, the nilpotency identities $L_x^r = R_x^r = 0$ from Theorem~\ref{thm:structure}(d) ensure that $\delta_{u_i} L_x^{d(u_i)} = T_{\eta(i)}(L_x)$ and $\delta_{u_j} R_x^{d(u_j)} = T_{\eta(j)}(R_x)$ for all $i, j \in U_0$, because $T_r(L_x) = L_x^r = 0$ and $T_r(R_x) = R_x^r = 0$. By associativity, $x^k \tilde{u}_i = L_x^k(\tilde{u}_i)$ and $\tilde{u}_i x^k = R_x^k(\tilde{u}_i)$ for all $k \ge 1$, while~\eqref{eq:Jmult} expresses $\tilde{u}_i \tilde{u}_j$ purely in terms of $(\lambda, \rho, \mu, \eta)$. Therefore the isomorphism type of $KS$ depends only on the finite tuple $(\lambda, \rho, \mu, \eta)$, yielding
+Indeed, defining $T_0(M) := 0$ and $T_k(M) := M^k$ for $k \ge 1$, the identities $L_x^r = R_x^r = 0$ from Theorem~\ref{thm:structure}(d) ensure $\delta_{u_i} L_x^{d(u_i)} = T_{\eta(i)}(L_x)$ and $\delta_{u_j} R_x^{d(u_j)} = T_{\eta(j)}(R_x)$ for all $i, j \in U_0$, because $T_r(L_x) = L_x^r = 0$ and $T_r(R_x) = R_x^r = 0$. By associativity, $x^k \tilde{u}_i = L_x^k(\tilde{u}_i)$ and $\tilde{u}_i x^k = R_x^k(\tilde{u}_i)$ for all $k \ge 1$, while~\eqref{eq:Jmult} expresses $\tilde{u}_i \tilde{u}_j$ purely in terms of $(\lambda, \rho, \mu, \eta)$. Therefore the isomorphism type of $KS$ depends only on the finite tuple $(\lambda, \rho, \mu, \eta)$, yielding
 \[
 |\PP(r,K)| \le (r+1)^r \cdot (r+1)^r \cdot (r+1)^{r^2} \cdot (r+1)^r = (r+1)^{r^2 + 3r}. \qedhere
 \]
 \end{proof}
 
 \begin{remark}
-At $r = 0$, Theorem~\ref{thm:finiteness} yields $|\PP(0,K)| \le 1$, which is exact. At $r = 1$, Theorem~\ref{thm:structure}(d) forces $L_x = R_x = 0$ (since $L_x^1 = R_x^1 = 0$) and $J^2 = 0$ (since $J^2 \subseteq J^{1+1} = 0$), recovering $KS \cong I_K \oplus L_K = M_{K,1}$ and $|\PP(1,K)| = 1$ immediately without invoking the finite classification of coclass-$1$ semigroups.
+At $r = 0$, Theorem~\ref{thm:finiteness} yields $|\PP(0,K)| \le 1$, and Corollary~\ref{cor:maxgen} gives $|\PP(0,K)| = 1$ and $|\PP(1,K)| = |\PP(1,K,2)| = 1$ for every field $K$ directly, recovering the path counts of~\cite[Sections~5 and~6]{DE13}.
 \end{remark}
 
 \section{Base-Change Monotonicity}
@@ -233,9 +253,9 @@ To compare $|\PP(r,K)|$ across different fields $K$ without enumerating all maxi
 \label{thm:monotonicity}
 Let $r \in \N_0$ and let $K \subseteq L$ be an extension of fields.
 \begin{enumerate}
-\item[(a)] For every maximal infinite path $P = (A_1 \to A_2 \to \dots) \in \PP(r,K)$, the tensored sequence $A_1 \otimes_K L \to A_2 \otimes_K L \to \dots$ is an infinite directed path in $\G_{r,L}$ that extends uniquely backwards to a maximal infinite path $\Phi_{K \to L}(P) \in \PP(r,L)$.
-\item[(b)] The resulting map $\Phi_{K \to L} : \PP(r,K) \to \PP(r,L)$ is surjective (and preserves minimal generator number, mapping $\PP(r,K,d)$ onto $\PP(r,L,d)$ for every $1 \le d \le r + 1$).
-\item[(c)] Consequently, $|\PP(r,L)| \le |\PP(r,K)|$ and $|\PP(r,L,d)| \le |\PP(r,K,d)|$ for all $r \in \N_0$ and $1 \le d \le r + 1$. Moreover, if $t \ge 2$ pairwise distinct paths $P_1, \dots, P_t \in \PP(r,K)$ satisfy $\Phi_{K \to L}(P_1) = \dots = \Phi_{K \to L}(P_t)$, then
+\item[(a)] For every maximal infinite path $\gamma = (A_1 \to A_2 \to \dots) \in \PP(r,K)$, the tensored sequence $A_1 \otimes_K L \to A_2 \otimes_K L \to \dots$ is an infinite directed path in $\G_{r,L}$ that extends uniquely backwards to a maximal infinite path $\Phi_{K \to L}(\gamma) \in \PP(r,L)$.
+\item[(b)] The resulting map $\Phi_{K \to L} : \PP(r,K) \to \PP(r,L)$ is surjective, and for every $r \ge 1$ and $2 \le d \le r + 1$ it restricts to a surjection $\PP(r,K,d) \to \PP(r,L,d)$.
+\item[(c)] Consequently, $|\PP(r,L)| \le |\PP(r,K)|$ for all $r \in \N_0$, and $|\PP(r,L,d)| \le |\PP(r,K,d)|$ for all $r \ge 1$ and $2 \le d \le r + 1$. Moreover, if $t \ge 2$ pairwise distinct paths $\gamma_1, \dots, \gamma_t \in \PP(r,K)$ satisfy $\Phi_{K \to L}(\gamma_1) = \dots = \Phi_{K \to L}(\gamma_t)$, then
 \[
 |\PP(r,K)| - |\PP(r,L)| \ge t - 1.
 \]
@@ -243,21 +263,21 @@ Let $r \in \N_0$ and let $K \subseteq L$ be an extension of fields.
 \end{theorem}
 
 \begin{proof}
-(a) Each vertex $A_j$ of $P$ is isomorphic to $K M_j$ for some finite nilpotent semigroup $M_j$ of coclass $r$ and class $c_j$. Tensoring over $K$ with $L$ gives $A_j \otimes_K L \cong (K M_j) \otimes_K L \cong L M_j$, which is a vertex of $\G_{r,L}$ of the same class $c_j$, coclass $r$, and minimal generator number $d$. Because extension of scalars $-\otimes_K L$ is exact and preserves powers of ideals, $(A_{j+1} \otimes_K L)^k \cong A_{j+1}^k \otimes_K L$ for all $k \ge 1$, so
+(a) Each vertex $A_j$ of $\gamma$ is isomorphic to $K M_j$ for some finite nilpotent semigroup $M_j$ of coclass $r$ and class $c_j$. Tensoring over $K$ with $L$ gives $A_j \otimes_K L \cong L M_j$, a vertex of $\G_{r,L}$ of the same class $c_j$, coclass $r$, and minimal generator number $d(M_j)$. Since $-\otimes_K L$ is exact and preserves powers of ideals, $(A_{j+1} \otimes_K L)^k \cong A_{j+1}^k \otimes_K L$ for all $k \ge 1$; as $c_{j+1} \ge 1$,
 \[
 (A_{j+1} \otimes_K L) / (A_{j+1} \otimes_K L)^{c_{j+1}} \cong (A_{j+1} / A_{j+1}^{c_{j+1}}) \otimes_K L \cong A_j \otimes_K L.
 \]
-Thus $A_1 \otimes_K L \to A_2 \otimes_K L \to \dots$ is an infinite directed path in $\G_{r,L}$. Since every connected component of $\G_{r,L}$ is a rooted tree, every vertex has a unique directed path from the root of its component, so the path extends uniquely backwards to a maximal infinite path $\Phi_{K \to L}(P) \in \PP(r,L)$.
+Thus $A_1 \otimes_K L \to A_2 \otimes_K L \to \dots$ is an infinite directed path in $\G_{r,L}$. Because every connected component of $\G_{r,L}$ is a rooted tree, every vertex has a unique directed path from the root of its component, so this path extends uniquely backwards to a maximal infinite path $\Phi_{K \to L}(\gamma) \in \PP(r,L)$.
 
-(b) Let $Q = (B_1 \to B_2 \to \dots) \in \PP(r,L,d)$ be any maximal infinite path in $\G_{r,L,d}$. By Proposition~\ref{prop:invlim} applied over $L$, there exists a coherent system of finite nilpotent semigroups $M_1 \to M_2 \to \dots$ of coclass $r$ and minimal generator number $d$ with $L M_j \cong B_j$ and $M_{j+1} / M_{j+1}^{c_{j+1}} \cong M_j$ for all $j \ge 1$. Then $K M_1 \to K M_2 \to \dots$ is an infinite directed path in $\G_{r,K,d}$; extending it uniquely backwards to a root of $\G_{r,K,d}$ yields a maximal infinite path $P \in \PP(r,K,d)$. Because $(K M_j) \otimes_K L \cong L M_j \cong B_j$ for all $j \ge 1$, the path $\Phi_{K \to L}(P)$ agrees with $Q$ at all vertices $B_j$, hence $\Phi_{K \to L}(P) = Q$. Thus $\Phi_{K \to L}$ is surjective on both $\PP(r,K)$ and $\PP(r,K,d)$.
+(b) Let $\eta = (B_1 \to B_2 \to \dots) \in \PP(r,L)$ be any maximal infinite path (lying in $\PP(r,L,d)$ when $r \ge 1$). By Proposition~\ref{prop:invlim} applied over $L$, there is a coherent system of finite nilpotent semigroups $M_1 \to M_2 \to \dots$ of coclass $r$ (with $d(M_j) = d$ for all $j$ when $r \ge 1$) such that $L M_j \cong B_j$ and $M_{j+1} / M_{j+1}^{c_{j+1}} \cong M_j$ for all $j \ge 1$. Then $K M_1 \to K M_2 \to \dots$ is an infinite directed path in $\G_{r,K}$ (in $\G_{r,K,d}$ when $r \ge 1$); extending it uniquely backwards to a root yields a maximal infinite path $\gamma \in \PP(r,K)$ (in $\PP(r,K,d)$ when $r \ge 1$). Since $(K M_j) \otimes_K L \cong L M_j \cong B_j$ for all $j \ge 1$, $\Phi_{K \to L}(\gamma)$ coincides with $\eta$ at all vertices $B_j$, so $\Phi_{K \to L}(\gamma) = \eta$.
 
-(c) By Theorem~\ref{thm:finiteness}, both $\PP(r,K)$ and $\PP(r,L)$ are finite sets. Surjectivity of $\Phi_{K \to L}$ immediately implies $|\PP(r,L)| \le |\PP(r,K)|$. If $P_1, \dots, P_t \in \PP(r,K)$ are pairwise distinct and all map to a single element $Q_0 \in \PP(r,L)$, then the remaining $|\PP(r,K)| - t$ elements of $\PP(r,K)$ must cover the remaining $|\PP(r,L)| - 1$ elements of $\PP(r,L)$, giving $|\PP(r,K)| - t \ge |\PP(r,L)| - 1$, i.e., $|\PP(r,K)| - |\PP(r,L)| \ge t - 1$.
+(c) By Theorem~\ref{thm:finiteness}, $\PP(r,K)$ and $\PP(r,L)$ are finite sets. Surjectivity of $\Phi_{K \to L}$ gives $|\PP(r,L)| \le |\PP(r,K)|$. If $\gamma_1, \dots, \gamma_t \in \PP(r,K)$ are pairwise distinct and all map to a single $\eta_0 \in \PP(r,L)$, then the remaining $|\PP(r,K)| - t$ elements of $\PP(r,K)$ must surject onto the remaining $|\PP(r,L)| - 1$ elements of $\PP(r,L)$, so $|\PP(r,K)| - t \ge |\PP(r,L)| - 1$, i.e., $|\PP(r,K)| - |\PP(r,L)| \ge t - 1$.
 \end{proof}
 
 \section{Exact Classification at Coclass \texorpdfstring{$r = 2$}{r = 2}}
 \label{sec:coclass2}
 
-We now apply Theorem~\ref{thm:structure} to determine $\PP(2,K)$ completely for every field $K$ of arbitrary characteristic, proving the coclass-$2$ conjecture from Distler and Eick~\cite[Section~7]{DE13} and confirming that Clause~(2) of Conjecture~I holds for $r \in \{0,1,2\}$.
+We now apply Theorem~\ref{thm:structure} to determine $\PP(2,K)$ for every field $K$ of arbitrary characteristic, proving the coclass-$2$ conjecture of Distler and Eick~\cite[Section~7]{DE13} and confirming that Clause~(2) of Conjecture~I holds for $r \in \{0,1,2\}$.
 
 For any field $K$ and any triple $(a,b,c) \in K^3 \setminus \{(0,0,0)\}$, let $A_K(a,b,c)$ denote the associative $K$-algebra with basis $\{x^k : k \ge 1\} \cup \{v, w\}$ and multiplication determined by
 \[
@@ -265,15 +285,15 @@ x^i x^j = x^{i+j} \;\; (i,j \ge 1), \quad xv = aw, \quad vx = bw, \quad v^2 = cw
 \]
 with $x^k v = v x^k = 0$ for all $k \ge 2$. Every product of three elements involving $v$ or $w$ vanishes, so $A_K(a,b,c)$ is associative. For every integer $j \ge 4$, the quotient $Q_K(a,b,c; j) := A_K(a,b,c) / A_K(a,b,c)^j$ has basis $\{x, x^2, \dots, x^{j-1}, v, w\}$ of dimension $j + 1$, class $j - 1$, coclass $2$, and minimal generator number $2$.
 
-\begin{theorem}[Complete Classification at Coclass $r = 2$]
+\begin{theorem}[Classification at Coclass $r = 2$]
 \label{thm:coclass2}
 Let $K$ be an arbitrary field (of any characteristic).
 \begin{enumerate}
-\item[(a)] Every maximal infinite path in $\G_{2,K,2}$ is realized by $A_K(a,b,c)$ for a unique canonical triple
+\item[(a)] Every maximal infinite path in $\G_{2,K,2}$ is realized by $A_K(a,b,c)$ for a unique triple
 \[
 (a,b,c) \in \mathcal{C}_2 := \{(1,0,0),\; (0,1,0),\; (1,1,0),\; (0,0,1),\; (0,1,1)\}.
 \]
-These five algebras correspond verbatim to the five presentations conjectured in Distler and Eick~\cite[Section~7]{DE13}:
+These five algebras correspond to the five presentations conjectured in Distler and Eick~\cite[Section~7]{DE13}:
 \begin{align*}
 A_K(1,0,0) &\cong \langle x,v \mid v^2 = vx = x^2v = 0 \rangle, &
 A_K(0,1,0) &\cong \langle x,v \mid v^2 = xv = vx^2 = 0 \rangle, \\
@@ -282,55 +302,55 @@ A_K(0,0,1) &\cong \langle x,v \mid v^3 = xv = vx = 0 \rangle, \\
 A_K(0,1,1) &\cong \langle x,v \mid v^2 = vx,\, xv = v^2x = 0 \rangle.
 \end{align*}
 \item[(b)] For every integer $j \ge 4$, the five finite quotients $Q_K(a,b,c; j)$ with $(a,b,c) \in \mathcal{C}_2$ are pairwise non-isomorphic over $K$. Consequently, $|\PP(2,K,2)| = 5$.
-\item[(c)] Together with $|\PP(2,K,3)| = 1$ (\cite[Section~4]{DE13}), one has $|\PP(2,K)| = 6$ for every field $K$. In particular, Clause~(2) of Distler-Eick Conjecture~I holds for all $r \in \{0,1,2\}$.
+\item[(c)] Together with $|\PP(2,K,3)| = 1$ (Corollary~\ref{cor:maxgen}), one has $|\PP(2,K)| = 6$ for every field $K$. In particular, Clause~(2) of Distler-Eick Conjecture~I holds for all $r \in \{0,1,2\}$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(a) Let $P \in \PP(2,K,2)$ be any maximal infinite path in $\G_{2,K,2}$, and let $S$ be an inverse-limit semigroup realizing $P$ as in Proposition~\ref{prop:invlim}. By Proposition~\ref{prop:invlim}(ii) and~(iii), the sequence of positive excesses $e_k := |S^k \setminus S^{k+1}| - 1$ satisfies $\sum_{k \ge 1} e_k = 2$ and $e_k = 0 \implies e_{k+1} = 0$. Since $d(S) = |S \setminus S^2| = 2$, we have $e_1 = 1$, which forces $e_2 = 1$ and $e_k = 0$ for all $k \ge 3$. Thus by Theorem~\ref{thm:structure}(a), $U = \{u_1, u_2\}$ with $u_1 \in S \setminus S^2$, $u_2 \in S^2 \setminus S^3$, and $S^k \setminus S^{k+1} = \{x^k\}$ for all $k \ge 3$.
+(a) Let $\gamma \in \PP(2,K,2)$ and let $S$ be an inverse-limit semigroup realizing $\gamma$ via Proposition~\ref{prop:invlim}. By Proposition~\ref{prop:invlim}(ii) and~(iii), the nonnegative excesses $e_k := |S^k \setminus S^{k+1}| - 1$ satisfy $\sum_{k \ge 1} e_k = 2$ and $e_k = 0 \implies e_{k+1} = 0$. Since $d(S) = |S \setminus S^2| = 2$, we have $e_1 = 1$, forcing $e_2 = 1$ and $e_k = 0$ for all $k \ge 3$. Fixing an admissible generator $x$ from Theorem~\ref{thm:structure}(a), we have $U = \{u_1, u_2\}$ with $u_1 \in S \setminus S^2$, $u_2 \in S^2 \setminus S^3$, and $S^k \setminus S^{k+1} = \{x^k\}$ for all $k \ge 3$.
 
-In the split extension $KS = I_K \ltimes J$ of Theorem~\ref{thm:structure}(c) and~(d), set $v := \tilde{u}_1$ and $w := \tilde{u}_2$. Because $u_2 \in S^2$, every product $x u_2, u_2 x, u_1 u_2, u_2 u_1, u_2^2$ lies in $S^3 = \{0_S\} \cup \{x^k : k \ge 3\}$, which is killed by $\pi_J$. Hence $L_x(w) = R_x(w) = 0$. Furthermore, by Theorem~\ref{thm:structure}(b), if $\delta_{u_2} = 1$ then $d(u_2) \ge 2$, and by Theorem~\ref{thm:structure}(d) we have $L_x^2 = R_x^2 = 0$; consequently $L_x^{d(u_2)}(v) = R_x^{d(u_2)}(v) = 0$, while $L_x^{d(u_1)}(w) = R_x^{d(u_1)}(w) = 0$ since $d(u_1) \ge 1$. Equation~\eqref{eq:Jmult} therefore yields $v w = w v = w^2 = 0$, so $w \in \Ann(KS)$.
+In the split extension $KS = I_K \ltimes J$ of Theorem~\ref{thm:structure}(c) and~(d), set $v := \tilde{u}_1$ and $w := \tilde{u}_2$. Because $u_2 \in S^2$, every product $x u_2, u_2 x, u_1 u_2, u_2 u_1, u_2^2$ lies in $S^3 = \{0_S\} \cup \{x^k : k \ge 3\}$, which is killed by $\pi_J$. Hence $L_x(w) = R_x(w) = 0$. By Theorem~\ref{thm:structure}(b), $d(u_2) \ge 2$ and $d(u_1) \ge 1$ unconditionally (including the $\delta = 0$ case where $d = r + 1 = 3$); since $L_x^2 = R_x^2 = 0$ by Theorem~\ref{thm:structure}(d), we have $L_x^{d(u_2)}(v) = R_x^{d(u_2)}(v) = 0$ and $L_x^{d(u_1)}(w) = R_x^{d(u_1)}(w) = 0$. Equation~\eqref{eq:Jmult} therefore gives $v w = w v = w^2 = 0$, so $w \in \Ann(KS)$.
 
-For $u_1 \in S \setminus S^2$, every product $x u_1, u_1 x, u_1^2$ lies in $S^2 = \{0_S, u_2\} \cup \{x^k : k \ge 2\}$, so writing $a := \mathbf{1}_{x u_1 = u_2}$, $b := \mathbf{1}_{u_1 x = u_2}$, and $p := \mathbf{1}_{u_1^2 = u_2}$ in $\{0,1\} \subseteq K$, Theorem~\ref{thm:structure}(d) gives
+For $u_1 \in S \setminus S^2$, every product $x u_1, u_1 x, u_1^2$ lies in $S^2 = \{0_S, u_2\} \cup \{x^k : k \ge 2\}$. Writing $a := \mathbf{1}_{x u_1 = u_2}$, $b := \mathbf{1}_{u_1 x = u_2}$, and $p := \mathbf{1}_{u_1^2 = u_2}$ in $\{0,1\} \subseteq K$, Theorem~\ref{thm:structure}(d) gives
 \[
 xv = aw, \qquad vx = bw, \qquad v^2 = c w,
 \]
-where $c = p - \delta_{u_1} \mathbf{1}_{d(u_1)=1} (a + b) \in \{-2,-1,0,1\} \subseteq K$ (since $L_x^k = R_x^k = 0$ for all $k \ge 2$). Moreover, $x^2 v = x(aw) = 0$ and $v x^2 = (bw) x = 0$. We verify that $(a,b,c) \ne (0,0,0)$ in $K^3$ regardless of $\chark(K)$: because $u_2 \in S^2 \setminus S^3$ and $S \setminus S^2 = \{x, u_1\}$ with $x^2 \ne u_2$, at least one of $x u_1, u_1 x, u_1^2$ must equal $u_2$, so $(a,b,p) \ne (0,0,0)$. If $a = b = 0$, then $p = 1$, whence $c = 1 \ne 0$ in $K$; if $(a,b) \ne (0,0)$, then already $a = 1 \ne 0$ or $b = 1 \ne 0$ in $K$. Thus $KS \cong A_K(a,b,c)$ for some $(a,b,c) \in K^3 \setminus \{(0,0,0)\}$ with $a, b \in \{0,1\}$.
+where $c = p - \delta_{u_1} \mathbf{1}_{d(u_1)=1} (a + b) \in \{-2,-1,0,1\} \subseteq K$ (since $L_x^k = R_x^k = 0$ for all $k \ge 2$, and $d(u_1)$ is defined for all $u_1$). Moreover, $x^2 v = x(aw) = 0$ and $v x^2 = (bw) x = 0$. We verify that $(a,b,c) \ne (0,0,0)$ in $K^3$ regardless of $\chark(K)$: because $u_2 \in S^2 \setminus S^3$ and $S \setminus S^2 = \{x, u_1\}$ with $x^2 \ne u_2$, at least one of $x u_1, u_1 x, u_1^2$ equals $u_2$, so $(a,b,p) \ne (0,0,0)$. If $a = b = 0$, then $p = 1$ and $c = 1 \ne 0$ in $K$; if $(a,b) \ne (0,0)$, then already $a = 1 \ne 0$ or $b = 1 \ne 0$ in $K$. Hence $KS \cong A_K(a,b,c)$ for some $(a,b,c) \in K^3 \setminus \{(0,0,0)\}$ with $a, b \in \{0,1\}$.
 
-We now classify $A_K(a,b,c)$ for all $(a,b,c) \in K^3 \setminus \{(0,0,0)\}$ with $a, b \in \{0,1\}$. For any scalars $\alpha, \delta, \lambda \in K^\times$ and $\beta \in K$, define a $K$-linear automorphism (change of basis) on $A_K(a,b,c)$ via
+We now classify $A_K(a,b,c)$ for all $(a,b,c) \in K^3 \setminus \{(0,0,0)\}$ with $a, b \in \{0,1\}$. For any scalars $\alpha, \delta, \lambda \in K^\times$ and $\beta \in K$, perform the $K$-linear change of basis on $A_K(a,b,c)$ defined by
 \[
-x' := \alpha x + \beta v, \qquad v' := \delta v, \qquad w' := \lambda w,
+x' := \alpha x + \beta v, \qquad v' := \delta v, \qquad w' := \lambda w.
 \]
-and note that $(x')^2 = \alpha^2 x^2 + (\alpha \beta (a+b) + \beta^2 c) w$ and $(x')^k = \alpha^k x^k$ for all $k \ge 3$, so $\{(x')^k : k \ge 1\} \cup \{v', w'\}$ is a $K$-basis of $A_K(a,b,c)$ with $(x')^k v' = v' (x')^k = 0$ for all $k \ge 2$ and $w' \in \Ann(A_K(a,b,c))$. Computing the remaining products gives
+Note that $(x')^2 = \alpha^2 x^2 + (\alpha \beta (a+b) + \beta^2 c) w$ and $(x')^k = \alpha^k x^k$ for all $k \ge 3$, so $\{(x')^k : k \ge 1\} \cup \{v', w'\}$ is a $K$-basis of $A_K(a,b,c)$ with $(x')^k v' = v' (x')^k = 0$ for all $k \ge 2$ and $w' \in \Ann(A_K(a,b,c))$. Computing the remaining products in this new basis yields
 \[
 x' v' = \frac{\delta(\alpha a + \beta c)}{\lambda} w', \qquad
 v' x' = \frac{\delta(\alpha b + \beta c)}{\lambda} w', \qquad
 (v')^2 = \frac{\delta^2 c}{\lambda} w'.
 \]
-Hence $A_K(a,b,c) \cong A_K(a', b', c')$ with $(a', b', c') = \bigl(\delta(\alpha a + \beta c)/\lambda,\; \delta(\alpha b + \beta c)/\lambda,\; \delta^2 c/\lambda\bigr)$:
+Thus $A_K(a,b,c) \cong A_K(a', b', c')$ with $(a', b', c') = \bigl(\delta(\alpha a + \beta c)/\lambda,\; \delta(\alpha b + \beta c)/\lambda,\; \delta^2 c/\lambda\bigr)$:
 \begin{itemize}
 \item \emph{Case~1 ($c = 0$ in $K$):} Since $a, b \in \{0,1\}$ and $(a,b) \ne (0,0)$, $(a,b,0)$ is already one of $(1,0,0)$, $(0,1,0)$, or $(1,1,0)$.
-\item \emph{Case~2a ($c \ne 0$ in $K$ and $a = b$):} Choosing $\alpha = 1$, $\beta = -a c^{-1}$, $\delta = 1$, and $\lambda = c$ yields $a' = b' = (a - a)/c = 0$ and $c' = c/c = 1$, so $A_K(a,a,c) \cong A_K(0,0,1)$.
-\item \emph{Case~2b ($c \ne 0$ in $K$ and $a \ne b$):} Since $b - a \in \{1,-1\}$ is nonzero in $K$, choosing $\alpha = c(b-a)^{-1} \in K^\times$, $\beta = -a(b-a)^{-1}$, $\delta = 1$, and $\lambda = c$ yields
+\item \emph{Case~2a ($c \ne 0$ in $K$ and $a = b$):} Choosing $\alpha = 1$, $\beta = -a c^{-1}$, $\delta = 1$, and $\lambda = c$ gives $a' = b' = (a - a)/c = 0$ and $c' = c/c = 1$, so $A_K(a,a,c) \cong A_K(0,0,1)$.
+\item \emph{Case~2b ($c \ne 0$ in $K$ and $a \ne b$):} Since $b - a \in \{1,-1\}$ is nonzero in $K$, choosing $\alpha = c(b-a)^{-1} \in K^\times$, $\beta = -a(b-a)^{-1}$, $\delta = 1$, and $\lambda = c$ gives
 \[
 \alpha a + \beta c = \frac{ca - ac}{b-a} = 0, \qquad
 \alpha b + \beta c = \frac{c(b-a)}{b-a} = c,
 \]
 so $(a', b', c') = (0, 1, 1)$, giving $A_K(a,b,c) \cong A_K(0,1,1)$.
 \end{itemize}
-In every case $KS \cong A_K(a',b',c')$ for one of the five triples in $\mathcal{C}_2$. Conversely, each of the five presentations in~\cite[Section~7]{DE13} defines an infinite residually nilpotent semigroup $S$ of coclass $2$ and minimal generator number $2$ (an annihilator extension of the semigroup underlying $M_{K,1}$) whose contracted semigroup algebra is precisely the corresponding $A_K(a,b,c)$ for $(a,b,c) \in \mathcal{C}_2$.
+In every case $KS \cong A_K(a',b',c')$ for one of the five triples in $\mathcal{C}_2$. Conversely, each of the five presentations above defines an infinite residually nilpotent semigroup of coclass $2$ and minimal generator number $2$ whose contracted semigroup algebra is the corresponding $A_K(a,b,c)$ for $(a,b,c) \in \mathcal{C}_2$.
 
-(b) Fix $j \ge 4$ and let $Q = Q_K(a,b,c; j)$ for $(a,b,c) \in \mathcal{C}_2$. Then $Q^2 = \spanK\{x^2, \dots, x^{j-1}, w\}$. Define the canonical, isomorphism-invariant subspaces
+(b) Fix $j \ge 4$ and let $Q = Q_K(a,b,c; j)$ for $(a,b,c) \in \mathcal{C}_2$. Then $Q^2 = \spanK\{x^2, \dots, x^{j-1}, w\}$. Define the isomorphism-invariant subspaces
 \begin{align*}
 \Ann_L(Q) &:= \{y \in Q : y Q = 0\}, & \Ann_R(Q) &:= \{y \in Q : Q y = 0\}, \\
 V(Q) &:= \{y \in Q : y Q^2 = 0 \text{ and } Q^2 y = 0\}.
 \end{align*}
-Since $j \ge 4$, $x^i x^2 = x^{i+2} \ne 0$ for $1 \le i \le j - 3$ while $x^{j-2}, x^{j-1}, v, w$ annihilate $Q^2$ on both sides, so $V(Q) = \spanK\{x^{j-2}, x^{j-1}, v, w\}$. Because $j \ge 4$ implies $2(j - 2) \ge j$, we have $(x^{j-2})^2 = x^{2j-4} = 0$, $x^{j-2} x^{j-1} = 0$, $(x^{j-1})^2 = 0$, and $x^{j-2} v = v x^{j-2} = 0$ (as $j - 2 \ge 2$). Hence $V(Q)^2 = K(v^2) = K(cw)$, so $\dim_K(V(Q)^2) = 1$ if $c \ne 0$ and $0$ if $c = 0$. Computing commutativity and $(\dim_K \Ann_L(Q), \dim_K \Ann_R(Q))$ directly on the basis $\{x, \dots, x^{j-1}, v, w\}$ yields the five pairwise distinct invariant tuples listed in Table~\ref{tab:coclass2}, proving that all five finite quotients $Q_K(a,b,c; j)$ are pairwise non-isomorphic over $K$ for every $j \ge 4$. Hence they generate five distinct maximal infinite paths in $\G_{2,K,2}$, so $|\PP(2,K,2)| = 5$.
+Since $j \ge 4$, $x^i x^2 = x^{i+2} \ne 0$ for $1 \le i \le j - 3$ while $x^{j-2}, x^{j-1}, v, w$ annihilate $Q^2$ on both sides, so $V(Q) = \spanK\{x^{j-2}, x^{j-1}, v, w\}$. Because $j \ge 4$ gives $2(j - 2) \ge j$, we have $(x^{j-2})^2 = x^{2j-4} = 0$, $x^{j-2} x^{j-1} = 0$, $(x^{j-1})^2 = 0$, and $x^{j-2} v = v x^{j-2} = 0$ (as $j - 2 \ge 2$). Hence $V(Q)^2 = K(v^2) = K(cw)$, so $\dim_K(V(Q)^2) = 1$ if $c \ne 0$ and $0$ if $c = 0$. Computing commutativity and $(\dim_K \Ann_L(Q), \dim_K \Ann_R(Q))$ directly on the basis $\{x, \dots, x^{j-1}, v, w\}$ yields the five pairwise distinct invariant tuples in Table~\ref{tab:coclass2}, proving that all five quotients $Q_K(a,b,c; j)$ are pairwise non-isomorphic over $K$ for every $j \ge 4$. Hence $|\PP(2,K,2)| = 5$.
 
-(c) For $r = 2$, minimal generator number satisfies $d \in \{2,3\}$. By~\cite[Section~4]{DE13}, $|\PP(2,K,3)| = 1$ for every field $K$. Therefore $|\PP(2,K)| = |\PP(2,K,2)| + |\PP(2,K,3)| = 5 + 1 = 6$ for every field $K$. Combined with $|\PP(0,K)| = 1$ and $|\PP(1,K)| = 1$ (\cite[Sections~5 and~6]{DE13}), Clause~(2) of Conjecture~I holds for all $r \in \{0,1,2\}$.
+(c) For $r = 2$, minimal generator number satisfies $d \in \{2,3\}$, and Corollary~\ref{cor:maxgen} gives $|\PP(2,K,3)| = 1$ for every field $K$. Therefore $|\PP(2,K)| = 5 + 1 = 6$ for every field $K$. Together with $|\PP(0,K)| = 1$ and $|\PP(1,K)| = 1$, Clause~(2) of Conjecture~I holds for all $r \in \{0,1,2\}$.
 \end{proof}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Isomorphism invariants separating the five coclass-$2$ finite quotients $Q_K(a,b,c; j)$ for every field $K$ and every $j \ge 4$ (Theorem~\ref{thm:coclass2}).}
 \label{tab:coclass2}
@@ -350,17 +370,17 @@ $(0,1,1)$ & No  & $1$ & $2$ & $2$ \\
 \section{Disproof of Field Independence for Every \texorpdfstring{$r \ge 3$}{r >= 3}}
 \label{sec:disproof}
 
-We now construct a general family of coclass-$r$ infinite semigroups parameterized by symmetric $0$-$1$ matrices and prove that projective congruence of these matrices is a complete isomorphism invariant at every finite quotient level $j \ge 4$.
+We now construct a family of coclass-$r$ infinite semigroups parameterized by symmetric $0$-$1$ matrices $M \in \{0,1\}^{m \times m}$ ($2 \le m \le r - 1$) and prove that for fixed $r$ and $m$, on the subfamily of matrices nonsingular over $K$, projective congruence is a complete isomorphism invariant of the finite quotients $K(Q_j(M;r))$ at every level $j \ge 4$ (and indeed at $j = 3$ as well; see Remark~\ref{rem:j3}).
 
-\subsection{Zero-Union Semigroups and the Canonical Bilinear Form}
+\subsection{Zero-Union Semigroups and Projective Congruence}
 \label{sec:zerounion}
 
-Let $r \ge 3$ and $2 \le m \le r - 1$ be integers, and let $M = (M_{ik})_{1 \le i, k \le m} \in \{0,1\}^{m \times m}$ be a nonzero symmetric $0$-$1$ matrix. Define a finite nilpotent semigroup $T_M$ of class $2$ on the $m + 2$ elements $\{0, a_1, \dots, a_m, z\}$ by setting
+Let $r \ge 3$ and $2 \le m \le r - 1$ be integers, and let $M = (M_{ik})_{1 \le i, k \le m} \in \{0,1\}^{m \times m}$ be a nonzero symmetric $0$-$1$ matrix. Define a finite nilpotent semigroup $T_M$ of class $2$ on $\{0, a_1, \dots, a_m, z\}$ by
 \[
 a_i a_k := \begin{cases} z & \text{if } M_{ik} = 1, \\ 0 & \text{if } M_{ik} = 0, \end{cases}
 \qquad z t = t z = 0 \quad (\forall t \in T_M).
 \]
-Since every product of three elements in $T_M$ equals $0$, $T_M$ is associative and commutative, with $T_M^2 = \{0, z\}$ and $T_M^3 = \{0\}$. Let $Z_{r - m}$ denote the zero semigroup with $r - m - 1$ nonzero elements $\{w_1, \dots, w_{r-m-1}\}$ and zero $0$ (note that when $m = r - 1$, $Z_1 = \{0\}$ contributes no nonzero elements), and let $C = (\N, +) = \{x^k : k \ge 1\}$ be the free monogenic semigroup. Form the \emph{zero-union}
+Every product of three elements in $T_M$ vanishes, so $T_M$ is associative and commutative with $T_M^2 = \{0, z\}$ and $T_M^3 = \{0\}$. Let $Z_{r - m}$ denote the zero semigroup with $r - m - 1$ nonzero elements $\{w_1, \dots, w_{r-m-1}\}$ and zero $0$ (when $m = r - 1$, $Z_1 = \{0\}$ contributes no nonzero elements), and let $C = (\N, +) = \{x^k : k \ge 1\}$. Form the \emph{zero-union}
 \[
 S_M^{(r)} := C \sqcup_0 T_M \sqcup_0 Z_{r - m},
 \]
@@ -370,16 +390,16 @@ For every integer $j \ge 3$, we have $(S_M^{(r)})^2 = \{0, z\} \cup \{x^k : k \g
 \[
 Q_j(M; r) := S_M^{(r)} / (S_M^{(r)})^j
 \]
-has class $j - 1$, minimal generator set $\{x, a_1, \dots, a_m, w_1, \dots, w_{r-m-1}\}$ of cardinality $d = 1 + m + (r - m - 1) = r$, and $(j - 1) + (m + 1) + (r - m - 1) = (j - 1) + r$ nonzero elements, so its coclass is $\cc(Q_j(M; r)) = r$. For any field $K$, the sequence $K(Q_3(M;r)) \to K(Q_4(M;r)) \to \dots$ extends uniquely backwards to a maximal infinite path $P_K(M; r) \in \PP(r,K,r)$, and for any field extension $K \subseteq L$ we have $\Phi_{K \to L}(P_K(M; r)) = P_L(M; r)$.
+has class $j - 1$, minimal generating set $\{x, a_1, \dots, a_m, w_1, \dots, w_{r-m-1}\}$ of cardinality $d = 1 + m + (r - m - 1) = r$, and $(j - 1) + (m + 1) + (r - m - 1) = (j - 1) + r$ nonzero elements, so $\cc(Q_j(M; r)) = r$. For any field $K$, the sequence $K(Q_3(M;r)) \to K(Q_4(M;r)) \to \dots$ extends uniquely backwards to a maximal infinite path $\gamma_K(M; r) \in \PP(r,K,r)$, and for any field extension $K \subseteq L$ we have $\Phi_{K \to L}(\gamma_K(M; r)) = \gamma_L(M; r)$.
 
-\begin{proposition}[Projective Congruence Criterion at Every Level $j \ge 4$]
+\begin{proposition}[Projective Congruence Criterion for Fixed Size $m$ and Nonsingular Matrices]
 \label{prop:congruence}
-Let $r \ge 3$, $2 \le m \le r - 1$, and let $K$ be an arbitrary field. Let $M, M' \in \{0,1\}^{m \times m}$ be symmetric $0$-$1$ matrices that are nonsingular over $K$ ($\det(M) \ne 0$ and $\det(M') \ne 0$ in $K$). Then for every integer $j \ge 4$, the following statements are equivalent:
+Let $r \ge 3$, $2 \le m \le r - 1$, and let $K$ be an arbitrary field. Let $M, M' \in \{0,1\}^{m \times m}$ be symmetric $0$-$1$ matrices of the same size $m$ that are nonsingular over $K$ ($\det(M) \ne 0$ and $\det(M') \ne 0$ in $K$). Then for every integer $j \ge 4$, the following are equivalent:
 \begin{enumerate}
 \item[(i)] $K(Q_j(M; r)) \cong K(Q_j(M'; r))$ as $K$-algebras;
 \item[(ii)] there exist $P \in \GL_m(K)$ and $\lambda \in K^\times$ such that $P^T M' P = \lambda M$.
 \end{enumerate}
-In particular, $P_K(M; r) = P_K(M'; r)$ in $\PP(r,K,r)$ if and only if condition~\textup{(ii)} holds.
+In particular, $\gamma_K(M; r) = \gamma_K(M'; r)$ in $\PP(r,K,r)$ if and only if condition~\textup{(ii)} holds.
 \end{proposition}
 
 \begin{proof}
@@ -387,56 +407,57 @@ In particular, $P_K(M; r) = P_K(M'; r)$ in $\PP(r,K,r)$ if and only if condition
 \[
 \psi(a_k) \psi(a_\ell) = \sum_{i,s=1}^m P_{ik} P_{s\ell} M'_{is} z' = (P^T M' P)_{k\ell} z' = \lambda M_{k\ell} z' = \psi(a_k a_\ell),
 \]
-and $\psi(z) \psi(t) = 0 = \psi(zt)$ for all $t \in T_M$, so $\psi$ is a $K$-algebra isomorphism $K T_M \xrightarrow{\sim} K T_{M'}$. Extending $\psi$ by the identity on $K[x]_+/(x^j)$ and $K Z_{r-m}$ yields a $K$-algebra isomorphism $K(Q_j(M; r)) \xrightarrow{\sim} K(Q_j(M'; r))$ for every $j \ge 3$ (and hence $P_K(M; r) = P_K(M'; r)$).
+and $\psi(z) \psi(t) = 0 = \psi(zt)$ for all $t \in T_M$, so $\psi$ is a $K$-algebra isomorphism $K T_M \xrightarrow{\sim} K T_{M'}$. Extending $\psi$ by the identity on $K[x]_+/(x^j)$ and $K Z_{r-m}$ yields a $K$-algebra isomorphism $K(Q_j(M; r)) \xrightarrow{\sim} K(Q_j(M'; r))$ for every $j \ge 3$, hence $\gamma_K(M; r) = \gamma_K(M'; r)$.
 
-(i) $\Rightarrow$ (ii): Let $A := K(Q_j(M; r)) \cong K[x]_+/(x^j) \oplus K T_M \oplus K Z_{r-m}$ with $j \ge 4$, and consider the canonical isomorphism-invariant subspace
+(i) $\Rightarrow$ (ii): Let $A := K(Q_j(M; r)) \cong K[x]_+/(x^j) \oplus K T_M \oplus K Z_{r-m}$ with $j \ge 4$, and consider the isomorphism-invariant subspace
 \[
 V(A) := \{v \in A : v A^2 = 0\}.
 \]
-Since $A^2 = \spanK\{x^2, \dots, x^{j-1}, z\}$ and $j \ge 4$, the product $x^i x^2 = x^{i+2}$ is nonzero in $A$ for $1 \le i \le j - 3$ (a nonempty range since $j \ge 4$), whereas $x^{j-2}, x^{j-1}, a_1, \dots, a_m, z, w_1, \dots, w_{r-m-1}$ all annihilate $A^2$. Therefore
+Since $A^2 = \spanK\{x^2, \dots, x^{j-1}, z\}$ and $j \ge 4$, the product $x^i x^2 = x^{i+2}$ is nonzero in $A$ for $1 \le i \le j - 3$ (nonempty since $j \ge 4$), whereas $x^{j-2}, x^{j-1}, a_1, \dots, a_m, z, w_1, \dots, w_{r-m-1}$ all annihilate $A^2$. Therefore
 \[
 V(A) = \spanK\{x^{j-2}, x^{j-1}, a_1, \dots, a_m, z, w_1, \dots, w_{r-m-1}\}.
 \]
-Because $j \ge 4$ gives $2(j - 2) \ge j$, we have $(x^{j-2})^2 = x^{2j-4} = 0$, $x^{j-2} x^{j-1} = 0$, and $(x^{j-1})^2 = 0$ in $A$. All mixed products among the three direct summands vanish, so $V(A)^2 = (K T_M)^2 = K z$ is $1$-dimensional. Now compute the annihilator $\Ann_{V(A)}(V(A)) := \{v \in V(A) : v V(A) = 0\}$. Writing $v = \sum_{i=1}^m c_i a_i + y$ with $y \in \spanK\{x^{j-2}, x^{j-1}, z, w_1, \dots, w_{r-m-1}\}$, we have $v a_k = \bigl(\sum_{i=1}^m c_i M_{ik}\bigr) z$ for $1 \le k \le m$. Because $M$ is nonsingular over $K$, $v V(A) = 0$ holds if and only if $c_1 = \dots = c_m = 0$, whence
+Because $j \ge 4$ implies $2(j - 2) \ge j$, we have $(x^{j-2})^2 = x^{2j-4} = 0$, $x^{j-2} x^{j-1} = 0$, and $(x^{j-1})^2 = 0$ in $A$. All mixed products among the three direct summands vanish, so $V(A)^2 = (K T_M)^2 = K z$ is $1$-dimensional. Compute $\Ann_{V(A)}(V(A)) := \{v \in V(A) : v V(A) = 0\}$: writing $v = \sum_{i=1}^m c_i a_i + y$ with $y \in \spanK\{x^{j-2}, x^{j-1}, z, w_1, \dots, w_{r-m-1}\}$, we have $v a_k = \bigl(\sum_{i=1}^m c_i M_{ik}\bigr) z$ for $1 \le k \le m$. Because $M$ is nonsingular over $K$, $v V(A) = 0$ holds if and only if $c_1 = \dots = c_m = 0$, whence
 \[
 \Ann_{V(A)}(V(A)) = \spanK\{x^{j-2}, x^{j-1}, z, w_1, \dots, w_{r-m-1}\}.
 \]
-Thus $W(A) := V(A) / \Ann_{V(A)}(V(A))$ is $m$-dimensional with basis $\{\bar{a}_1, \dots, \bar{a}_m\}$, and multiplication on $V(A)$ descends to a canonical nondegenerate symmetric bilinear map
+Thus $W(A) := V(A) / \Ann_{V(A)}(V(A))$ is $m$-dimensional with basis $\{\bar{a}_1, \dots, \bar{a}_m\}$, and multiplication on $V(A)$ descends to a nondegenerate symmetric bilinear map
 \[
 \beta_A : W(A) \times W(A) \longrightarrow V(A)^2 = K z
 \]
-represented by the matrix $M$ in the bases $\{\bar{a}_1, \dots, \bar{a}_m\}$ and $\{z\}$. Any $K$-algebra isomorphism $\varphi : A \xrightarrow{\sim} A' := K(Q_j(M'; r))$ restricts to isomorphisms $V(A) \xrightarrow{\sim} V(A')$, $\Ann_{V(A)}(V(A)) \xrightarrow{\sim} \Ann_{V(A')}(V(A'))$, and $V(A)^2 \xrightarrow{\sim} V(A')^2$. Letting $P \in \GL_m(K)$ be the matrix of the induced map $W(A) \xrightarrow{\sim} W(A')$ and $\lambda \in K^\times$ the scalar of $V(A)^2 \xrightarrow{\sim} V(A')^2$ (so $\varphi(z) = \lambda z'$), compatibility with multiplication yields $P^T M' P = \lambda M$.
+represented by $M$ in the bases $\{\bar{a}_1, \dots, \bar{a}_m\}$ and $\{z\}$. Any $K$-algebra isomorphism $\varphi : A \xrightarrow{\sim} A' := K(Q_j(M'; r))$ restricts to isomorphisms $V(A) \xrightarrow{\sim} V(A')$, $\Ann_{V(A)}(V(A)) \xrightarrow{\sim} \Ann_{V(A')}(V(A'))$, and $V(A)^2 \xrightarrow{\sim} V(A')^2$. Letting $P \in \GL_m(K)$ represent the induced map $W(A) \xrightarrow{\sim} W(A')$ and $\lambda \in K^\times$ represent $V(A)^2 \xrightarrow{\sim} V(A')^2$ ($\varphi(z) = \lambda z'$), compatibility with multiplication yields $P^T M' P = \lambda M$.
 
-Finally, $P_K(M; r) = P_K(M'; r)$ implies $K(Q_4(M; r)) \cong K(Q_4(M'; r))$, which by~(i) $\Rightarrow$ (ii) implies~(ii); conversely~(ii) gives $K(Q_j(M; r)) \cong K(Q_j(M'; r))$ for all $j \ge 3$ and hence $P_K(M; r) = P_K(M'; r)$.
+Finally, $\gamma_K(M; r) = \gamma_K(M'; r)$ implies $K(Q_4(M; r)) \cong K(Q_4(M'; r))$, hence~(ii); conversely~(ii) gives $K(Q_j(M; r)) \cong K(Q_j(M'; r))$ for all $j \ge 3$ and hence $\gamma_K(M; r) = \gamma_K(M'; r)$.
 \end{proof}
 
-\begin{remark}
-The threshold $j \ge 4$ in Proposition~\ref{prop:congruence} is sharp: at $j = 3$, one has $2(j - 2) = 2 < 3$ and $x A^2 = 0$, so $V(A) = A$ and $V(A)^2 = \spanK\{x^2, z\}$ has dimension $2$ rather than $1$.
+\begin{remark}[Scope of the $V(A)^2$ Extraction Method at $j = 3$]
+\label{rem:j3}
+The bound $j \ge 4$ in the proof of Proposition~\ref{prop:congruence} is the exact threshold for the $V(A)^2$-extraction method: at $j = 3$, one has $2(j - 2) = 2 < 3$ and $x A^2 = 0$, so $V(A) = A$ and $V(A)^2 = \spanK\{x^2, z\}$ has dimension $2$ rather than $1$. Nevertheless, the equivalence (i) $\Leftrightarrow$ (ii) of Proposition~\ref{prop:congruence} itself continues to hold at $j = 3$: on $A = K(Q_3(M;r))$, multiplication induces $\mu : (A/A^2) \times (A/A^2) \to A^2 = K x^2 \oplus K z$, and for nonzero $\ell \in (A^2)^*$ with $\alpha = \ell(x^2)$ and $\beta = \ell(z)$, the scalar bilinear form $b_\ell = \ell \circ \mu$ has matrix $\diag(\alpha, \beta M, 0_{r-m-1})$, whose rank is $1$ (if $\alpha \ne 0, \beta = 0$), $m$ (if $\alpha = 0, \beta \ne 0$), or $m + 1$ (if $\alpha \ne 0, \beta \ne 0$). Because $m \ge 2$, the projective line of functionals $\ell$ with $\operatorname{rank}(b_\ell) = m$ is uniquely and intrinsically determined, recovering $M$ up to projective congruence.
 \end{remark}
 
-\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:disproof}}{Theorem 5.2}}
+\subsection{Proof of the Field-Dependence Theorem}
 \label{sec:disproof-proof}
 
-We record the three elementary invariants of projective congruence $P^T M' P = \lambda M$ ($P \in \GL_m(K)$, $\lambda \in K^\times$) used in our disproof:
+We adopt the standard empty-block convention that $I_0$ and $H^{\oplus 0}$ denote empty $0 \times 0$ blocks omitted from block-diagonal direct sums. We recall three elementary invariants of projective congruence $P^T M' P = \lambda M$ ($P \in \GL_m(K)$, $\lambda \in K^\times$):
 \begin{enumerate}
 \item[(I1)] \emph{Isotropy:} there exists $v \in K^m \setminus \{0\}$ with $v^T M v = 0$ if and only if there exists $w \in K^m \setminus \{0\}$ with $w^T M' w = 0$.
 \item[(I2)] \emph{Unordered real signature ($K = \R$):} by Sylvester's Law of Inertia~\cite[Chapter~VIII]{Lam05}, if $M$ has signature $(n_+, n_-)$, then $\lambda M$ has signature $(n_+, n_-)$ when $\lambda > 0$ and $(n_-, n_+)$ when $\lambda < 0$, while $P^T M' P$ has the same signature as $M'$. Hence the unordered pair $\{n_+(M), n_-(M)\}$ is invariant under projective congruence over $\R$.
-\item[(I3)] \emph{Square-class determinant for even $m = 2k$ ($\chark(K) \ne 2$):} taking determinants of $P^T M' P = \lambda M$ gives $(\det P)^2 \det(M') = \lambda^{2k} \det(M) = (\lambda^k)^2 \det(M)$, so $\det(M)$ and $\det(M')$ represent the same square class in $K^\times / (K^\times)^2$.
+\item[(I3)] \emph{Square-class determinant for even $m = 2k$ ($\chark(K) \ne 2$):} taking determinants of $P^T M' P = \lambda M$ gives $(\det P)^2 \det(M') = \lambda^{2k} \det(M) = (\lambda^k)^2 \det(M)$, so $\det(M)$ and $\det(M')$ lie in the same square class of $K^\times / (K^\times)^2$.
 \end{enumerate}
 
-Let $H := \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, and for any integer $n \ge 2$ let $J_n - I_n$ denote the $n \times n$ symmetric $0$-$1$ matrix with zeros on the diagonal and ones off the diagonal. Since $J_n - I_n$ has eigenvalue $n - 1$ of multiplicity $1$ (on the all-ones vector) and eigenvalue $-1$ of multiplicity $n - 1$ (on its orthogonal complement), we have for every $n \ge 2$:
+Let $H := \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, and for any integer $n \ge 2$ let $J_n - I_n$ be the $n \times n$ symmetric $0$-$1$ matrix with zeros on the diagonal and ones off the diagonal. Since $J_n - I_n$ has eigenvalue $n - 1$ of multiplicity $1$ (on the all-ones vector) and eigenvalue $-1$ of multiplicity $n - 1$ (on its orthogonal complement), we have for every $n \ge 2$:
 \begin{equation}
 \label{eq:JminusI}
 \det(J_n - I_n) = (n - 1)(-1)^{n-1}, \qquad \operatorname{sig}_{\R}(J_n - I_n) = (1, n - 1).
 \end{equation}
-From~\eqref{eq:JminusI} we construct, for every integer $n \ge 2$, a nonsingular even-sized symmetric $0$-$1$ matrix $N_n$ of exact determinant $n$:
+From~\eqref{eq:JminusI} we construct, for every integer $n \ge 2$, an even-sized symmetric $0$-$1$ matrix $N_n$ of exact determinant $n$:
 \begin{itemize}
 \item for even $n = 2t$ ($t \ge 1$), set $B_{2t} := (J_{2t+1} - I_{2t+1}) \oplus (1)$ of even size $2t + 2 = n + 2$, which has $\det(B_{2t}) = (2t)(-1)^{2t} \cdot 1 = 2t = n$ and real signature $(1, 2t) + (1, 0) = (2, 2t)$;
 \item for odd $n = 2t - 1$ ($t \ge 2$), set $C_{2t-1} := (J_{2t} - I_{2t}) \oplus H$ of even size $2t + 2 = n + 3$, which has $\det(C_{2t-1}) = (2t-1)(-1)^{2t-1}(-1) = 2t - 1 = n$ and real signature $(1, 2t-1) + (1, 1) = (2, 2t)$.
 \end{itemize}
 In both parities the size of $N_n$ is $2\lfloor (n+1)/2 \rfloor + 2$.
 
-\begin{theorem}[Complete Disproof of Distler-Eick Conjecture~I, Clause~(2) for Every $r \ge 3$]
+\begin{theorem}[Disproof of Distler-Eick Conjecture~I, Clause~(2) for Every $r \ge 3$]
 \label{thm:disproof}
 Clause~(2) of Distler-Eick Conjecture~I fails for every integer $r \ge 3$. Specifically:
 \begin{enumerate}
@@ -449,15 +470,15 @@ and likewise $|\PP(r, K(\sqrt{-1}), r)| \le |\PP(r, K, r)| - 1 < |\PP(r, K, r)|$
 \[
 |\PP(r, \R)| - |\PP(r, \C)| \ge \left\lfloor \frac{r - 1}{2} \right\rfloor.
 \]
-\item[(c)] \textbf{Rational-versus-real separation ($r \ge 5$ and $r \ge 2P + 3$):} For every $r \ge 5$,
+\item[(c)] \textbf{Rational-versus-real separation ($r \ge 5$ and $r \ge 2N + 3$):} For every $r \ge 5$,
 \[
 |\PP(r, \Q)| - |\PP(r, \R)| \ge 2.
 \]
-More generally, for every odd integer $P \ge 3$ and every integer $r \ge 2P + 3$,
+More generally, for every odd integer $N \ge 3$ and every integer $r \ge 2N + 3$,
 \[
-|\PP(r, \Q)| - |\PP(r, \R)| \ge \pi(P),
+|\PP(r, \Q)| - |\PP(r, \R)| \ge \pi(N),
 \]
-where $\pi(P)$ denotes the number of primes $p \le P$.
+where $\pi(N)$ denotes the number of primes $p \le N$.
 \item[(d)] \textbf{Odd-prime finite-field separation:} For every finite field $\F_q$ with $q = p^f$, where $p$ is an odd prime and $f \ge 1$ is odd, let $n_p \in \{2, \dots, p-1\}$ be the least positive quadratic non-residue modulo $p$. Then for every integer $r \ge 2\lfloor (n_p + 1)/2 \rfloor + 3$,
 \[
 |\PP(r, \F_{q^2})| \le |\PP(r, \F_q)| - 1 < |\PP(r, \F_q)|.
@@ -466,9 +487,9 @@ where $\pi(P)$ denotes the number of primes $p \le P$.
 \end{theorem}
 
 \begin{proof}
-(a) Fix $r \ge 3$ and take $m = 2 \le r - 1$ with $M_1 = I_2$ and $M_2 = H$. Both $I_2$ and $H$ are nonsingular over $K$ ($\det(I_2) = 1$, $\det(H) = -1$). Over $K$, the quadratic form $v^T I_2 v = v_1^2 + v_2^2$ is anisotropic because $-1 \notin (K^\times)^2$ (if $v_1^2 + v_2^2 = 0$ with $v_2 \ne 0$, then $(v_1/v_2)^2 = -1$, a contradiction), whereas $w^T H w = 2 w_1 w_2$ is isotropic (with $w = (1,0)^T$). By invariant~(I1) and Proposition~\ref{prop:congruence}, the two paths $P_K(I_2; r)$ and $P_K(H; r)$ in $\PP(r, K, r)$ are distinct (already separated at every quotient level $j \ge 4$).
+(a) Fix $r \ge 3$ and take $m = 2 \le r - 1$ with $M_1 = I_2$ and $M_2 = H$. Both $I_2$ and $H$ are nonsingular over $K$ ($\det(I_2) = 1$, $\det(H) = -1$). Over $K$, $v^T I_2 v = v_1^2 + v_2^2$ is anisotropic since $-1 \notin (K^\times)^2$ (if $v_1^2 + v_2^2 = 0$ with $v_2 \ne 0$, then $(v_1/v_2)^2 = -1$), whereas $w^T H w = 2 w_1 w_2$ is isotropic ($w = (1,0)^T$). By invariant~(I1) and Proposition~\ref{prop:congruence}, $\gamma_K(I_2; r)$ and $\gamma_K(H; r)$ are distinct paths in $\PP(r, K, r)$ (separated at every quotient level $j \ge 4$).
 
-Over $L := K(\sqrt{-1})$ (with $\chark(K) \ne 2$), set $P := \begin{pmatrix} 1 & \sqrt{-1} \\ 1 & -\sqrt{-1} \end{pmatrix}$. Then $\det(P) = -2\sqrt{-1} \ne 0$, so $P \in \GL_2(L)$, and a direct computation gives
+Over $L := K(\sqrt{-1})$ (with $\chark(K) \ne 2$), set $P := \begin{pmatrix} 1 & \sqrt{-1} \\ 1 & -\sqrt{-1} \end{pmatrix}$. Then $\det(P) = -2\sqrt{-1} \ne 0$, so $P \in \GL_2(L)$, and direct multiplication gives
 \[
 P^T H P = \begin{pmatrix} 1 & 1 \\ \sqrt{-1} & -\sqrt{-1} \end{pmatrix}
 \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
@@ -477,7 +498,7 @@ P^T H P = \begin{pmatrix} 1 & 1 \\ \sqrt{-1} & -\sqrt{-1} \end{pmatrix}
 \]
 with $\lambda = 2 \in L^\times$. By Proposition~\ref{prop:congruence},
 \[
-\Phi_{K \to L}\bigl(P_K(I_2; r)\bigr) = P_L(I_2; r) = P_L(H; r) = \Phi_{K \to L}\bigl(P_K(H; r)\bigr).
+\Phi_{K \to L}\bigl(\gamma_K(I_2; r)\bigr) = \gamma_L(I_2; r) = \gamma_L(H; r) = \Phi_{K \to L}\bigl(\gamma_K(H; r)\bigr).
 \]
 Theorem~\ref{thm:monotonicity}(c) with $t = 2$ yields $|\PP(r, L)| \le |\PP(r, K)| - 1$ and $|\PP(r, L, r)| \le |\PP(r, K, r)| - 1$.
 
@@ -485,9 +506,9 @@ Theorem~\ref{thm:monotonicity}(c) with $t = 2$ yields $|\PP(r, L)| \le |\PP(r, K
 \[
 M_{r,s} := H^{\oplus s} \oplus I_{m - 2s}.
 \]
-Then $\det(M_{r,s}) = (-1)^s \ne 0$ and $\operatorname{sig}_{\R}(M_{r,s}) = (m - s, s)$. Because $0 \le s \le m/2$, we have $m - s \ge s$, so the minimum entry of the unordered signature pair $\{m - s, s\}$ equals $s$. Hence the $s_{\max} + 1$ matrices $M_{r,0}, M_{r,1}, \dots, M_{r,s_{\max}}$ have pairwise distinct unordered real signatures, so by invariant~(I2) and Proposition~\ref{prop:congruence}, the paths $P_{\R}(M_{r,s}; r)$ ($0 \le s \le s_{\max}$) are pairwise distinct in $\PP(r, \R, r)$.
+Then $\det(M_{r,s}) = (-1)^s \ne 0$ and $\operatorname{sig}_{\R}(M_{r,s}) = (m - s, s)$. Because $0 \le s \le m/2$, we have $m - s \ge s$, so the minimum entry of the unordered signature pair $\{m - s, s\}$ equals $s$. Hence the $s_{\max} + 1$ matrices $M_{r,0}, \dots, M_{r,s_{\max}}$ have pairwise distinct unordered real signatures, so by invariant~(I2) and Proposition~\ref{prop:congruence}, the paths $\gamma_{\R}(M_{r,s}; r)$ ($0 \le s \le s_{\max}$) are pairwise distinct in $\PP(r, \R, r)$.
 
-Over $\C$, applying $P^T H P = 2 I_2$ on each $H$ block and $(\sqrt{2}\, I_{m-2s})^T I_{m-2s} (\sqrt{2}\, I_{m-2s}) = 2 I_{m-2s}$ on the identity block yields a matrix $P_{r,s} \in \GL_m(\C)$ with $P_{r,s}^T M_{r,s} P_{r,s} = 2 I_m$ for every $s$. By Proposition~\ref{prop:congruence}, all $s_{\max} + 1$ paths coalesce to the single path $P_{\C}(I_m; r)$ under $\Phi_{\R \to \C}$. Theorem~\ref{thm:monotonicity}(c) with $t = s_{\max} + 1$ yields $|\PP(r, \R)| - |\PP(r, \C)| \ge s_{\max} = \lfloor (r-1)/2 \rfloor$.
+Over $\C$, applying $P^T H P = 2 I_2$ on each $H$ block and $(\sqrt{2}\, I_{m-2s})^T I_{m-2s} (\sqrt{2}\, I_{m-2s}) = 2 I_{m-2s}$ on the identity block yields $P_{r,s} \in \GL_m(\C)$ with $P_{r,s}^T M_{r,s} P_{r,s} = 2 I_m$ for every $s$. By Proposition~\ref{prop:congruence}, all $s_{\max} + 1$ paths coalesce to $\gamma_{\C}(I_m; r)$ under $\Phi_{\R \to \C}$. Theorem~\ref{thm:monotonicity}(c) with $t = s_{\max} + 1$ yields $|\PP(r, \R)| - |\PP(r, \C)| \ge s_{\max} = \lfloor (r-1)/2 \rfloor$.
 
 (c) First, let $r \ge 5$ and take $m = 4 \le r - 1$ with the three $4 \times 4$ symmetric $0$-$1$ matrices
 \[
@@ -495,7 +516,7 @@ A_1 = \begin{pmatrix} 0&0&0&1 \\ 0&0&1&0 \\ 0&1&0&0 \\ 1&0&0&0 \end{pmatrix}, \q
 A_2 = \begin{pmatrix} 0&0&1&1 \\ 0&1&0&0 \\ 1&0&0&1 \\ 1&0&1&0 \end{pmatrix}, \quad
 A_3 = \begin{pmatrix} 0&0&1&1 \\ 0&1&0&1 \\ 1&0&0&1 \\ 1&1&1&0 \end{pmatrix}.
 \]
-Direct expansion gives $\det(A_1) = 1$, $\det(A_2) = 2$, and $\det(A_3) = 3$. Since $m = 4$ is even and $1, 2, 3$ lie in three distinct square classes of $\Q^\times / (\Q^\times)^2$, invariant~(I3) and Proposition~\ref{prop:congruence} show that $P_{\Q}(A_1; r)$, $P_{\Q}(A_2; r)$, and $P_{\Q}(A_3; r)$ are three pairwise distinct paths in $\PP(r, \Q, r)$. On the other hand, the explicit integer matrices
+Direct expansion gives $\det(A_1) = 1$, $\det(A_2) = 2$, and $\det(A_3) = 3$. Since $m = 4$ is even and $1, 2, 3$ lie in three distinct square classes of $\Q^\times / (\Q^\times)^2$, invariant~(I3) and Proposition~\ref{prop:congruence} show that $\gamma_{\Q}(A_1; r)$, $\gamma_{\Q}(A_2; r)$, and $\gamma_{\Q}(A_3; r)$ are pairwise distinct in $\PP(r, \Q, r)$. On the other hand, the explicit integer matrices
 \[
 P_1 = \begin{pmatrix} 1&-1&0&0 \\ 0&0&1&1 \\ 0&0&1&-1 \\ 1&1&0&0 \end{pmatrix}, \quad
 P_2 = \begin{pmatrix} 0&1&-1&-1 \\ 1&0&0&0 \\ 0&1&1&-1 \\ 0&0&0&1 \end{pmatrix}, \quad
@@ -509,51 +530,51 @@ P_3^T A_3 P_3 = \diag(1,-1,1,-3).
 \]
 Thus $A_1, A_2, A_3$ all have real signature $(2,2)$ and are mutually congruent over $\R$ (after scaling columns by $1/\sqrt{2}$ or $1/\sqrt{3}$ and permuting coordinates). By Proposition~\ref{prop:congruence}, all three paths coalesce under $\Phi_{\Q \to \R}$, so Theorem~\ref{thm:monotonicity}(c) with $t = 3$ gives $|\PP(r,\Q)| - |\PP(r,\R)| \ge 2$ for every $r \ge 5$.
 
-Second, let $P \ge 3$ be an odd integer and let $r \ge 2P + 3$, so $m := 2P + 2 \le r - 1$ is even. Define $\pi(P) + 1$ symmetric $0$-$1$ matrices of size $2P + 2$:
+Second, let $N \ge 3$ be an odd integer and let $r \ge 2N + 3$, so $m := 2N + 2 \le r - 1$ is even. Define $\pi(N) + 1$ symmetric $0$-$1$ matrices of size $2N + 2$:
 \begin{align*}
-E_{P,1} &:= H^{\oplus (P+1)}, \\
-E_{P,2} &:= B_2 \oplus H^{\oplus (P-1)}, \\
-E_{P,p} &:= C_p \oplus H^{\oplus (P-p)} \oplus I_{p-1} \qquad (3 \le p \le P,\; p \text{ prime}).
+E_{N,1} &:= H^{\oplus (N+1)}, \\
+E_{N,2} &:= B_2 \oplus H^{\oplus (N-1)}, \\
+E_{N,p} &:= C_p \oplus H^{\oplus (N-p)} \oplus I_{p-1} \qquad (3 \le p \le N,\; p \text{ prime}).
 \end{align*}
-Let us verify the size, determinant, and real signature of each matrix (recalling that $P + 1$, $P - 1$, and $P - p$ for odd primes $p$ are all even):
+Because $N + 1$, $N - 1$, and $N - p$ (for odd primes $p$) are all even:
 \begin{itemize}
-\item $E_{P,1}$ has size $2(P+1) = 2P + 2$, $\det(E_{P,1}) = (-1)^{P+1} = 1$, and real signature $(P+1, P+1)$.
-\item $E_{P,2}$ has size $4 + 2(P-1) = 2P + 2$, $\det(E_{P,2}) = 2(-1)^{P-1} = 2$, and real signature $(2,2) + (P-1, P-1) = (P+1, P+1)$.
-\item For each odd prime $3 \le p \le P$, the block $C_p = (J_{p+1} - I_{p+1}) \oplus H$ has size $p + 3$, determinant $p$, and real signature $(2, p+1)$. Hence $E_{P,p}$ has size $(p+3) + 2(P-p) + (p-1) = 2P + 2$, determinant $p (-1)^{P-p} \cdot 1 = p$, and real signature
+\item $E_{N,1}$ has size $2(N+1) = 2N + 2$, $\det(E_{N,1}) = (-1)^{N+1} = 1$, and real signature $(N+1, N+1)$.
+\item $E_{N,2}$ has size $4 + 2(N-1) = 2N + 2$, $\det(E_{N,2}) = 2(-1)^{N-1} = 2$, and real signature $(2,2) + (N-1, N-1) = (N+1, N+1)$.
+\item For each odd prime $3 \le p \le N$, the block $C_p = (J_{p+1} - I_{p+1}) \oplus H$ has size $p + 3$, determinant $p$, and real signature $(2, p+1)$. Hence $E_{N,p}$ has size $(p+3) + 2(N-p) + (p-1) = 2N + 2$, determinant $p (-1)^{N-p} \cdot 1 = p$, and real signature
 \[
-\bigl(2 + (P-p) + (p-1),\; (p+1) + (P-p)\bigr) = (P+1, P+1).
+\bigl(2 + (N-p) + (p-1),\; (p+1) + (N-p)\bigr) = (N+1, N+1).
 \]
 \end{itemize}
-Since $\{1\} \cup \{p \le P : p \text{ prime}\}$ represents $\pi(P) + 1$ pairwise distinct square classes in $\Q^\times / (\Q^\times)^2$ and $m = 2P + 2$ is even, invariant~(I3) and Proposition~\ref{prop:congruence} show that the $\pi(P) + 1$ paths $P_{\Q}(E_{P,1}; r)$ and $P_{\Q}(E_{P,p}; r)$ are pairwise distinct in $\PP(r, \Q, r)$. Over $\R$, all $\pi(P) + 1$ matrices share the common signature $(P+1, P+1)$, so by Sylvester's Law of Inertia they are mutually congruent over $\R$ and coalesce to a single path under $\Phi_{\Q \to \R}$. Theorem~\ref{thm:monotonicity}(c) with $t = \pi(P) + 1$ yields $|\PP(r,\Q)| - |\PP(r,\R)| \ge \pi(P)$.
+Since $\{1\} \cup \{p \le N : p \text{ prime}\}$ represents $\pi(N) + 1$ pairwise distinct square classes in $\Q^\times / (\Q^\times)^2$ and $m = 2N + 2$ is even, invariant~(I3) and Proposition~\ref{prop:congruence} show that $\gamma_{\Q}(E_{N,1}; r)$ and $\gamma_{\Q}(E_{N,p}; r)$ are pairwise distinct in $\PP(r, \Q, r)$. Over $\R$, all $\pi(N) + 1$ matrices share signature $(N+1, N+1)$, so by Sylvester's Law of Inertia they are mutually congruent over $\R$ and coalesce to a single path under $\Phi_{\Q \to \R}$. Theorem~\ref{thm:monotonicity}(c) with $t = \pi(N) + 1$ yields $|\PP(r,\Q)| - |\PP(r,\R)| \ge \pi(N)$.
 
-(d) Let $q = p^f$ with $p$ an odd prime and $f \ge 1$ odd, and let $n_p \in \{2, \dots, p-1\}$ be the least positive quadratic non-residue modulo $p$. In $\F_q^\times$, we have
+(d) Let $q = p^f$ with $p$ an odd prime and $f \ge 1$ odd, and let $n_p \in \{2, \dots, p-1\}$ be the least positive quadratic non-residue modulo $p$. In $\F_q^\times$,
 \[
 n_p^{(p^f - 1)/2} = \bigl(n_p^{(p-1)/2}\bigr)^{1 + p + \dots + p^{f-1}} = (-1)^{1 + p + \dots + p^{f-1}} = -1
 \]
-because $1 + p + \dots + p^{f-1} \equiv f \equiv 1 \pmod 2$. Thus $n_p \notin (\F_q^\times)^2$, while $n_p \in \F_p^\times \subseteq (\F_{q^2}^\times)^2$ because $p - 1$ divides $(q^2 - 1)/2$. Set $m := 2\lfloor (n_p + 1)/2 \rfloor + 2$ (which is even and satisfies $m \le r - 1$ by hypothesis) and let $N_{n_p}$ be the $m \times m$ symmetric $0$-$1$ matrix constructed above ($B_{n_p}$ if $n_p$ is even, $C_{n_p}$ if $n_p$ is odd). Then $\det(N_{n_p}) = n_p \not\equiv 0 \pmod p$ (since $2 \le n_p \le p - 1$), so both $N_{n_p}$ and $I_m$ are nonsingular over $\F_q$. Because $\det(N_{n_p}) = n_p \notin (\F_q^\times)^2$ whereas $\det(I_m) = 1 \in (\F_q^\times)^2$ and $m$ is even, invariant~(I3) and Proposition~\ref{prop:congruence} give $P_{\F_q}(N_{n_p}; r) \ne P_{\F_q}(I_m; r)$ in $\PP(r, \F_q, r)$. Over $\F_{q^2}$ (a finite field of odd characteristic), every nondegenerate symmetric bilinear form of dimension $m$ is determined up to congruence solely by its determinant in $\F_{q^2}^\times / (\F_{q^2}^\times)^2$~\cite[Chapter~II, Section~3]{Lam05}; since both $n_p$ and $1$ are squares in $\F_{q^2}^\times$, $N_{n_p}$ and $I_m$ are congruent over $\F_{q^2}$. By Proposition~\ref{prop:congruence} and Theorem~\ref{thm:monotonicity}(c), $|\PP(r, \F_{q^2})| \le |\PP(r, \F_q)| - 1 < |\PP(r, \F_q)|$.
+because $1 + p + \dots + p^{f-1} \equiv f \equiv 1 \pmod 2$. Thus $n_p \notin (\F_q^\times)^2$, while $n_p \in \F_p^\times \subseteq (\F_{q^2}^\times)^2$ because $p - 1$ divides $(q^2 - 1)/2$. Set $m := 2\lfloor (n_p + 1)/2 \rfloor + 2$ (even, with $m \le r - 1$) and let $N_{n_p}$ be the $m \times m$ symmetric $0$-$1$ matrix constructed above ($B_{n_p}$ if $n_p$ is even, $C_{n_p}$ if $n_p$ is odd). Then $\det(N_{n_p}) = n_p \not\equiv 0 \pmod p$ (since $2 \le n_p \le p - 1$), so both $N_{n_p}$ and $I_m$ are nonsingular over $\F_q$. Because $\det(N_{n_p}) = n_p \notin (\F_q^\times)^2$ whereas $\det(I_m) = 1 \in (\F_q^\times)^2$ and $m$ is even, invariant~(I3) and Proposition~\ref{prop:congruence} give $\gamma_{\F_q}(N_{n_p}; r) \ne \gamma_{\F_q}(I_m; r)$ in $\PP(r, \F_q, r)$. Over $\F_{q^2}$ (a finite field of odd characteristic), every nondegenerate symmetric bilinear form of dimension $m$ is determined up to congruence solely by its determinant in $\F_{q^2}^\times / (\F_{q^2}^\times)^2$~\cite[Chapter~II, Section~3]{Lam05}; since both $n_p$ and $1$ are squares in $\F_{q^2}^\times$, $N_{n_p}$ and $I_m$ are congruent over $\F_{q^2}$. By Proposition~\ref{prop:congruence} and Theorem~\ref{thm:monotonicity}(c), $|\PP(r, \F_{q^2})| \le |\PP(r, \F_q)| - 1 < |\PP(r, \F_q)|$.
 \end{proof}
 
 \begin{remark}[Why the $\F_2$-Only Coclass-$3$ Experiment in~\cite{DE13} Did Not Detect Field Dependence]
 \label{rem:why-f2}
-In~\cite[Section~8]{DE13}, Distler and Eick computed $\G_{3,\F_p,2}$ for primes $p \le 23$ up to order $17$, whereas for three generators $\G_{3,K,3}$ (where our counterexample pair $P_K(I_2; 3), P_K(H; 3)$ resides) they computed only $K = \F_2$ up to order $12$, reporting $5$ commutative paths among $21$ total maximal infinite paths in $\G_{3,\F_2,3}$. Over $\F_2$, the $7$ nonzero symmetric $2 \times 2$ $0$-$1$ matrices fall into $3$ projective congruence classes: rank-$1$ matrices (representative $\diag(1,0)$), alternating rank-$2$ matrices (representative $H$, where $v^T H v = 0$ identically), and non-alternating rank-$2$ matrices (representative $I_2$). Over $\F_p$ with $p \equiv 3 \pmod 4$ (and over $\R$ or $\Q$), the same $7$ matrices also yield $3$ projective congruence classes (rank~$1$, isotropic rank~$2$, anisotropic rank~$2$). By contrast, over $\F_p$ with $p \equiv 1 \pmod 4$ (such as $\F_5$ and $\F_{13}$) and over $\C$, $I_2$ and $H$ coalesce, reducing the number of symmetric classes from $3$ to $2$ (Table~\ref{tab:summary}).
+In~\cite[Section~8]{DE13}, Distler and Eick computed $\G_{3,\F_p,2}$ for primes $p \le 23$ up to order $17$, whereas for three generators $\G_{3,K,3}$ (where our counterexample pair $\gamma_K(I_2; 3), \gamma_K(H; 3)$ resides) they computed only $K = \F_2$ up to order $12$, reporting $5$ apparent commutative maximal infinite paths among $21$ apparent maximal infinite paths in that finite truncation. Classifying all $7$ nonzero symmetric $2 \times 2$ $0$-$1$ matrices under $2 \times 2$ projective congruence clarifies this observation: over $\F_2$, they fall into $3$ projective congruence classes, namely singular rank-$1$ matrices (representative $\diag(1,0)$, where the $1$-dimensional radical yields an extra annihilator generator outside the nonsingular scope of Proposition~\ref{prop:congruence}), alternating rank-$2$ matrices (representative $H$, where $v^T H v = 0$ identically), and non-alternating rank-$2$ matrices (representative $I_2$). Over $\F_p$ with $p \equiv 3 \pmod 4$ (and over $\R$ or $\Q$), the same $7$ matrices also yield $3$ projective congruence classes (rank~$1$, isotropic rank~$2$, anisotropic rank~$2$). By contrast, over $\F_p$ with $p \equiv 1 \pmod 4$ (such as $\F_5$ and $\F_{13}$) and over $\C$, the two nonsingular rank-$2$ classes $I_2$ and $H$ coalesce, reducing the symmetric count from $3$ to $2$ (Table~\ref{tab:summary}).
 \end{remark}
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Summary of the complete resolution of Distler-Eick Conjecture~I across coclasses $r \in \N_0$, together with explicit uniform bounds and quantitative separation lower bounds.}
+\caption{Summary of the resolution of Distler-Eick Conjecture~I across coclasses $r \in \N_0$, together with explicit uniform bounds and quantitative separation lower bounds.}
 \label{tab:summary}
 \begin{tabular}{@{}c l >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.8cm}@{}}
 \toprule
 $r$ & Bound $(r+1)^{r^2+3r}$ & Clause~(2) status & Quantitative field separation \\
 \midrule
-$0$ & $1$ & Holds ($|\PP(0,K)| = 1$, \cite{DE13}) & None (field-independent) \\
-$1$ & $16$ & Holds ($|\PP(1,K)| = 1$, \cite{DE13}) & None (field-independent) \\
+$0$ & $1$ & Holds ($|\PP(0,K)| = 1$) & None (field-independent) \\
+$1$ & $16$ & Holds ($|\PP(1,K)| = 1$) & None (field-independent) \\
 $2$ & $59049$ & Holds ($|\PP(2,K)| = 6$, Thm.~\ref{thm:coclass2}) & None (field-independent) \\
 $3$ & $68719476736$ & Fails (Thm.~\ref{thm:disproof}(a)) & $|\PP(3,\R)| - |\PP(3,\C)| \ge 1$; $|\PP(3,\F_p)| > |\PP(3,\F_{p^2})|$ ($p \equiv 3 \pmod 4$) \\
 $5$ & $6^{40}$ & Fails (Thm.~\ref{thm:disproof}(b),(c)) & $|\PP(5,\R)| - |\PP(5,\C)| \ge 2$; $|\PP(5,\Q)| - |\PP(5,\R)| \ge 2$ \\
 $r \ge 3$ & $(r+1)^{r^2+3r}$ & Fails for all $r \ge 3$ & $|\PP(r,\R)| - |\PP(r,\C)| \ge \lfloor (r-1)/2 \rfloor$ \\
-$r \ge 2P+3$ & $(r+1)^{r^2+3r}$ & Fails ($P \ge 3$ odd) & $|\PP(r,\Q)| - |\PP(r,\R)| \ge \pi(P)$ \\
+$r \ge 2N+3$ & $(r+1)^{r^2+3r}$ & Fails ($N \ge 3$ odd) & $|\PP(r,\Q)| - |\PP(r,\R)| \ge \pi(N)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -561,81 +582,91 @@ $r \ge 2P+3$ & $(r+1)^{r^2+3r}$ & Fails ($P \ge 3$ odd) & $|\PP(r,\Q)| - |\PP(r,
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have completely and unconditionally resolved Distler-Eick Conjecture~I (\cite[Section~2]{DE13}) for all coclasses $r \in \N_0$ and all fields $K$:
+We have resolved both clauses of Distler-Eick Conjecture~I (\cite[Section~2]{DE13}) across all coclasses $r \in \N_0$ and all fields $K$:
 \begin{enumerate}
-\item \emph{Clause~(1) (Finiteness)} is \textbf{true} for every $r \in \N_0$ and every field $K$: by the canonical split-extension structure theorem $KS = I_K \ltimes J$ (Theorem~\ref{thm:structure}), $|\PP(r,K)| \le (r+1)^{r^2 + 3r}$ uniformly across all fields $K$ (Theorem~\ref{thm:finiteness}).
-\item \emph{Clause~(2) (Field Independence)} is \textbf{true} for $r \in \{0,1,2\}$ (with $|\PP(0,K)| = 1$, $|\PP(1,K)| = 1$, and $|\PP(2,K)| = 6$ for every field $K$ of arbitrary characteristic, proving the Distler-Eick Section~7 conjecture in Theorem~\ref{thm:coclass2}), and \textbf{false} for every $r \ge 3$: for every $r \ge 3$ and every field $K$ with $\chark(K) \ne 2$ and $-1 \notin (K^\times)^2$ we have $|\PP(r, K(\sqrt{-1}))| < |\PP(r, K)|$, with unbounded divergence $|\PP(r,\R)| - |\PP(r,\C)| \ge \lfloor (r-1)/2 \rfloor$ ($r \ge 3$), $|\PP(r,\Q)| - |\PP(r,\R)| \ge 2$ ($r \ge 5$), $|\PP(r,\Q)| - |\PP(r,\R)| \ge \pi(P)$ ($P \ge 3$ odd, $r \ge 2P+3$), and $|\PP(r,\F_{q^2})| < |\PP(r,\F_q)|$ for every odd prime power $q = p^f$ with $f$ odd and $r \ge 2\lfloor (n_p + 1)/2 \rfloor + 3$ (Theorem~\ref{thm:disproof}).
+\item \emph{Clause~(1) (Finiteness)} is \textbf{true} for every $r \in \N_0$ and every field $K$: by the split-extension decomposition $KS = I_K \ltimes J$ with intrinsic nilpotent ideal $J$ (Theorem~\ref{thm:structure}), $|\PP(r,K)| \le (r+1)^{r^2 + 3r}$ uniformly across all fields $K$ (Theorem~\ref{thm:finiteness}).
+\item \emph{Clause~(2) (Field Independence)} is \textbf{true} for $r \in \{0,1,2\}$ (with $|\PP(0,K)| = 1$, $|\PP(1,K)| = 1$, and $|\PP(2,K)| = 6$ for every field $K$ of arbitrary characteristic, proving the Distler-Eick Section~7 conjecture in Theorem~\ref{thm:coclass2}), and \textbf{false} for every $r \ge 3$: for every $r \ge 3$ and every field $K$ with $\chark(K) \ne 2$ and $-1 \notin (K^\times)^2$ we have $|\PP(r, K(\sqrt{-1}))| < |\PP(r, K)|$, with unbounded divergence $|\PP(r,\R)| - |\PP(r,\C)| \ge \lfloor (r-1)/2 \rfloor$ ($r \ge 3$), $|\PP(r,\Q)| - |\PP(r,\R)| \ge 2$ ($r \ge 5$), $|\PP(r,\Q)| - |\PP(r,\R)| \ge \pi(N)$ ($N \ge 3$ odd, $r \ge 2N+3$), and $|\PP(r,\F_{q^2})| < |\PP(r,\F_q)|$ for every odd prime power $q = p^f$ with $f$ odd and $r \ge 2\lfloor (n_p + 1)/2 \rfloor + 3$ (Theorem~\ref{thm:disproof}). These results establish universal field independence for $r \le 2$ and refute universal field independence for every $r \ge 3$, without attempting to classify $|\PP(r,K)|$ for every individual pair of fields at $r \ge 3$.
 \end{enumerate}
 
 \appendix
-\section{Reproducibility, Computational Verification, and Lean~4.36.0 Audit}
+\section{Supplementary Verification Artifacts and Lean~4.36.0 Inventory}
 \label{sec:appendix}
 
-All mathematical theorems in this paper (Theorems~\ref{thm:structure} through~\ref{thm:disproof} and Propositions~\ref{prop:invlim} and~\ref{prop:congruence}) are proved completely and self-containedly in the main text without relying on external files or computer assistance. To provide independent machine-checkable auditing of the finite-range algebraic examples, congruence certificates, and invariant computations, the companion MIT-licensed repository provides four deterministic verification layers normalized to Unix LF line endings via \texttt{.gitattributes} and verified by \texttt{sha256sum --check SHA256SUMS} in continuous integration.
+All mathematical proofs in Sections~\ref{sec:prelim} to~\ref{sec:disproof} are independent of computer assistance; in particular, the explicit integer congruences for $A_1, A_2, A_3$ and the Gaussian congruence $P^T H P = 2 I_2$ are directly checkable by hand. As supplementary reproducibility materials, the MIT-licensed companion repository at \url{https://github.com/lluiseriksson/distler-eick-coclass-resolution} provides exact finite-range Python scripts, a high-precision numerical diagnostic, a test suite, and a Lean~4.36.0 (\texttt{Init}-only) module formalizing $27$ supporting arithmetic and matrix certificates, normalized to Unix LF line endings via \texttt{.gitattributes} and accompanied by a \texttt{SHA256SUMS} manifest and GitHub Actions workflow. The execution outcomes reported below summarize the author's verification runs on that companion repository and cannot be verified solely from the manuscript source without retrieving the repository.
 
-\subsection{Verification Scripts, Exact Commands, and Covered Finite Ranges}
+\subsection{Supplementary Scripts, Commands, and Covered Finite Ranges}
 \label{sec:app-scripts}
 
-Table~\ref{tab:repro} summarizes every verification module, its exact execution command, and the exact finite parameter ranges it checks.
+Table~\ref{tab:repro} lists each supplementary module, its exact command-line invocation, and the exact finite parameter ranges it checks.
 
 \begin{table}[htbp]
 \centering
-\footnotesize
-\caption{Companion verification suite: commands and exact finite ranges audited.}
+\scriptsize
+\caption{Supplementary verification suite in \texttt{lluiseriksson/distler-eick-coclass-resolution}: commands and finite ranges checked.}
 \label{tab:repro}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{7.2cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{6.1cm} @{}}
 \toprule
 Artifact & Exact Command & Exact Finite Range and Scope Checked \\
 \midrule
-\texttt{verify/} \texttt{verify\_zero\_float.py} & \texttt{python3 verify/} \texttt{verify\_zero\_float.py} &
-AST self-audit $(0,0,0)$ (zero float literals, zero \texttt{float}/\texttt{complex} calls, zero floating-point imports). Exact integer and \texttt{Fraction} checks: uniform bound $(r+1)^{r^2+3r}$ ($0 \le r \le 6$); exhaustive coclass-$2$ semigroup models ($14$ associative models, $11$ triples) reducing to $\mathcal{C}_2$ over $\Q$ and $\F_p$ ($p \in \{2,3,5,7,11\}$) and quotient invariants ($j \in \{4,5,6\}$, $p \in \{2,3,5\}$); exact $\Z[i]$ check of $P^T H P = 2 I_2$; anisotropy of $u^2+v^2$ over $\F_p$ ($p \equiv 3 \pmod 4$, $p \le 47$); all $15$ nonzero $2 \times 2$ $0$-$1$ matrices over $\F_p$ ($p \in \{2,3,5,7,11,13\}$); explicit $Q_j(I_2), Q_j(H)$ associativity and $V(A)^2$ checks ($3 \le r \le 5$, $j \in \{4,5\}$); Lagrange diagonalization of $M_{r,s}$ ($3 \le r \le 12$, $0 \le s \le \lfloor (r-1)/2 \rfloor$); integer congruences for $A_1, A_2, A_3$; Lagrange diagonalizations and Bareiss determinants of $E_{P,1}, E_{P,p}$ ($P \in \{3,5,7,11\}$); least non-residue $n_p$ and $\det(N_{n_p}) = n_p$ for all $24$ odd primes $3 \le p \le 97$ ($f \in \{1,3,5\}$). \\
+\texttt{verify/verify\_zero\_float.py} & \texttt{python3 verify/verify\_zero\_float.py} &
+AST self-audit $(0,0,0)$ (zero float literals, zero \texttt{float}/\texttt{complex} calls, zero floating-point imports). Exact integer and \texttt{Fraction} checks: uniform bound $(r+1)^{r^2+3r}$ ($0 \le r \le 6$); finite compressed coclass-$2$, $d=2$ representative tables with tail shift $d(u_1) \in \{1,2\}$ (covering both values of $\varepsilon = \mathbf{1}_{\delta_{u_1}=1,\,d(u_1)=1} \in \{0,1\}$ across all $7$ nonzero binary triples $(a,b,p)$: $14$ associative representative tables yielding the $11$ realizable integer triples $(a,b,c)$, reducing to $\mathcal{C}_2$ over $\Q$ and $\F_p$ for $p \in \{2,3,5,7,11\}$; note infinitely many coclass-$2$ semigroups exist as $d(u_1)$ varies, all collapsing to these $11$ triples since $L_x^2 = R_x^2 = 0$) and quotient invariants ($j \in \{4,5,6\}$, $p \in \{2,3,5\}$); exact $\Z[i]$ check of $P^T H P = 2 I_2$; anisotropy of $u^2+v^2$ over $\F_p$ ($p \equiv 3 \pmod 4$, $p \le 47$); all $15$ nonzero $2 \times 2$ $0$-$1$ matrices over $\F_p$ ($p \in \{2,3,5,7,11,13\}$); explicit $Q_j(I_2), Q_j(H)$ associativity and $V(A)^2$ checks ($3 \le r \le 5$, $j \in \{4,5\}$); exact Lagrange diagonalization of $M_{r,s}$ ($3 \le r \le 12$, $0 \le s \le \lfloor (r-1)/2 \rfloor$); integer congruences for $A_1, A_2, A_3$; exact Lagrange diagonalizations and Bareiss determinants of $E_{N,1}, E_{N,p}$ ($N \in \{3,5,7,11\}$); least non-residue $n_p$ and $\det(N_{n_p}) = n_p$ for all $24$ odd primes $3 \le p \le 97$ ($f \in \{1,3,5\}$). \\
 \midrule
 \texttt{verify/hp\_check.py} & \texttt{python3 verify/hp\_check.py} &
-50-digit \texttt{mpmath} (\texttt{mp.dps = 50}) cross-check of $P^T H P = 2 I_2$, eigenvalues and determinants of $M_{r,s}$ ($3 \le r \le 12$, $40$ matrices), $A_1, A_2, A_3$ and real congruences, and $E_{P,1}, E_{P,p}$ ($P \in \{3,5,7\}$, $12$ matrices); max residual $2.03 \times 10^{-49} < 10^{-40}$. \\
+Supplementary 50-digit \texttt{mpmath} (\texttt{mp.dps = 50}) numerical diagnostic cross-checking $P^T H P = 2 I_2$, eigenvalues and determinants of $M_{r,s}$ ($3 \le r \le 12$, $40$ matrices), $A_1, A_2, A_3$ and real congruences, and $E_{N,1}, E_{N,p}$ ($N \in \{3,5,7\}$, $12$ matrices); reported maximum residual $2.03 \times 10^{-49} < 10^{-40}$. \\
 \midrule
-\texttt{verify/} \texttt{check\_tex\_parity.py} & \texttt{python3 verify/} \texttt{check\_tex\_parity.py} &
-Parses numerical entries directly from Tables~\ref{tab:coclass2} and~\ref{tab:summary} and theorem names from Table~\ref{tab:lean} in \texttt{paper/main.tex}, verifying exact equality with \texttt{verify\_zero\_float.py} and \texttt{AuditAxioms.lean}. \\
+\texttt{verify/check\_tex\_parity.py} & \texttt{python3 verify/check\_tex\_parity.py} &
+Parses numerical entries directly from Tables~\ref{tab:coclass2} and~\ref{tab:summary} and all $27$ unabbreviated theorem names from Table~\ref{tab:lean} in \texttt{paper/main.tex}, verifying exact equality against \texttt{verify\_zero\_float.py} and \texttt{AuditAxioms.lean}. \\
 \midrule
 \texttt{tests/test\_coclass.py} & \texttt{pytest -W error -v} &
-$8$ deterministic tests including adversarial negative controls: AST rejection of synthetic float code, failure of $\dim(V(A)^2)=1$ at $j=3$ ($\dim=2$), non-invariance of $\det(M) \bmod (\Q^\times)^2$ for odd $m=3$, and associativity failure under perturbation of $T_{I_2}$. \\
+$8$ deterministic tests including negative controls: AST rejection of synthetic float code, failure of the $V(A)^2$ one-dimensional extraction argument at $j=3$ ($\dim_K(V(A)^2)=2$, Remark~\ref{rem:j3}), non-invariance of $\det(M) \bmod (\Q^\times)^2$ under scaling for odd $m=3$, and associativity failure under perturbation of $T_{I_2}$. \\
 \midrule
-\texttt{lean/} \texttt{CoclassResolution.lean} \texttt{AuditAxioms.lean} & \texttt{cd lean \&\& lake build CoclassResolution \&\& lake env lean AuditAxioms.lean \&\& lake env leanchecker --fresh CoclassResolution} &
-Pure-\texttt{Init} Lean~4.36.0 (\texttt{-DwarningAsError=true}, zero Mathlib, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}). $27$ audited theorems (Table~\ref{tab:lean}), every axiom in $\{\texttt{propext}, \texttt{Quot.sound}\}$. \\
+\texttt{lean/CoclassResolution.lean}, \texttt{lean/AuditAxioms.lean} & \texttt{cd lean \&\& lake build CoclassResolution \&\& lake env lean AuditAxioms.lean \&\& lake env leanchecker --fresh CoclassResolution} &
+Pure-\texttt{Init} Lean~4.36.0 (\texttt{warningAsError = true}, zero Mathlib, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}). $27$ supporting theorems listed in full in Table~\ref{tab:lean}, with every reported axiom in $\{\texttt{propext}, \texttt{Quot.sound}\}$. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Exact Lean~4.36.0 Theorem Inventory and Formalization Scope}
+\subsection{Lean~4.36.0 Theorem Inventory and Formalization Boundary}
 \label{sec:app-lean}
 
-The Lean~4.36.0 module \texttt{CoclassResolution.lean} builds exclusively on Lean's core \texttt{Init} library with \texttt{warningAsError = true}, zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. It formalizes $27$ supporting algebraic, combinatorial, and finite-certificate theorems listed verbatim in Table~\ref{tab:lean}, together with their exact axiom footprints printed by \texttt{AuditAxioms.lean} and independently verified by \texttt{leanchecker --fresh}. We state the formalization boundary explicitly: infinite inverse limits, K\"onig's Lemma, the semigroup-to-algebra classification of Theorems~\ref{thm:structure} through~\ref{thm:disproof}, Sylvester's Law of Inertia, and the finite-field quadratic-form classification are proved mathematically in Sections~\ref{sec:prelim} through~\ref{sec:disproof} and are not formalized in Lean.
+The Lean~4.36.0 module \texttt{lean/CoclassResolution.lean} imports only Lean's core \texttt{Init} library and formalizes $27$ supporting arithmetic, normalization, anisotropy, and finite matrix-congruence statements. Table~\ref{tab:lean} lists all $27$ theorem identifiers without abbreviation, together with the exact proposition and hypotheses formalized in each theorem and the axiom footprint reported by \texttt{AuditAxioms.lean}. We state the formalization boundary explicitly: infinite inverse limits, K\"onig's Lemma, the semigroup-to-algebra classification of Theorems~\ref{thm:structure} to~\ref{thm:disproof}, Sylvester's Law of Inertia (cited from~\cite{Lam05}), and the finite-field quadratic-form classification (cited from~\cite{Lam05}) are handled mathematically in Sections~\ref{sec:prelim} to~\ref{sec:disproof} and are not formalized in Lean.
 
 \begin{table}[htbp]
 \centering
-\footnotesize
-\caption{Verbatim inventory of all $27$ theorems in \texttt{lean/CoclassResolution.lean} audited by \texttt{AuditAxioms.lean} and \texttt{leanchecker --fresh} (Lean~4.36.0, \texttt{Init}-only).}
+\scriptsize
+\caption{Complete unabbreviated inventory of all $27$ theorems in \texttt{lean/CoclassResolution.lean} with exact formalized statements, hypotheses, and reported axiom footprints (Lean~4.36.0, \texttt{Init}-only).}
 \label{tab:lean}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{3.4cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{6.7cm} >{\raggedright\arraybackslash}p{3.0cm} @{}}
 \toprule
-Theorem Name (\texttt{CoclassResolution.*}) & Mathematical Content & Axioms Used \\
+Theorem Name (\texttt{CoclassResolution.*}) & Exact Formalized Statement and Hypotheses & Reported Axioms \\
 \midrule
-\texttt{uniform\_bound\_r0}, \texttt{\_r1}, \texttt{\_r2}, \texttt{\_r3} & $(r+1)^{r^2+3r} = 1, 16, 59049, 68719476736$ ($r=0,1,2,3$) & $\emptyset$ \\
-\texttt{uniform\_bound\_pos} & $(r+1)^{r^2+3r} > 0$ for all $r \in \N_0$ & $\emptyset$ \\
-\texttt{coclass\_zero\_union} & $((j-1)+(m+1)+(r-(m+1)))-(j-1) = r$ ($m+1 \le r$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{quotient\_square\_vanishes\_threshold} & $j \le 2(j-2)$ for all $j \ge 4$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{quotient\_square\_fails\_at\_j3} & $\neg(3 \le 2(3-2))$ (sharpness at $j=3$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{coclass2\_comm\_normalize} & Normalization $(a,a,c) \mapsto (0,0,1)$ ($c \ne 0$) over any field & $\emptyset$ \\
-\texttt{coclass2\_noncomm\_normalize} & Normalization $(a,b,c) \mapsto (0,1,1)$ ($c \ne 0, b-a \ne 0$) & $\emptyset$ \\
-\texttt{gaussian\_congruence\_H\_to\_2I2} & $P^T H P = 2 I_2$ entrywise over $\Z[i]$ & $\{\texttt{propext}\}$ \\
-\texttt{gaussian\_det\_P} & $\det(P) = -2i$ over $\Z[i]$ & $\{\texttt{propext}\}$ \\
-\texttt{sum\_sq\_zero\_int} & $u^2 + v^2 = 0 \implies u = v = 0$ over $\Z$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{sum\_sq\_anisotropic\_mod3}, \texttt{\_mod7} & Anisotropy of $u^2+v^2$ over $\F_3$ and $\F_7$ & $\emptyset$ \\
-\texttt{hyperbolic\_isotropic\_witness} & Nonzero isotropic vector $(1,0)$ for $2uv$ & $\emptyset$ \\
-\texttt{signature\_pair\_injective} & $\{r-1-s_1, s_1\} = \{r-1-s_2, s_2\} \implies s_1 = s_2$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{det\_square\_class\_even} & $(\det P)^2 \det M' = \lambda^{2k} \det M \implies (\lambda^k)^2 \det M$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{integer\_congruence\_A1}, \texttt{\_A2}, \texttt{\_A3} & $P_k^T A_k P_k = D_k$ entrywise over $\Z$ ($k=1,2,3$) & $\{\texttt{propext}\}$ \\
-\texttt{det\_A1\_eq\_1}, \texttt{\_A2\_eq\_2}, \texttt{\_A3\_eq\_3} & $\det(A_1) = 1$, $\det(A_2) = 2$, $\det(A_3) = 3$ & $\emptyset$ \\
-\texttt{det\_P1\_eq\_neg4}, \texttt{\_P2\_eq\_neg2}, \texttt{\_P3\_eq\_1} & $\det(P_1) = -4$, $\det(P_2) = -2$, $\det(P_3) = 1$ & $\emptyset$ \\
+\texttt{uniform\_bound\_r0} & $\mathrm{uniformBound}\; 0 = 1$ & $\emptyset$ \\
+\texttt{uniform\_bound\_r1} & $\mathrm{uniformBound}\; 1 = 16$ & $\emptyset$ \\
+\texttt{uniform\_bound\_r2} & $\mathrm{uniformBound}\; 2 = 59049$ & $\emptyset$ \\
+\texttt{uniform\_bound\_r3} & $\mathrm{uniformBound}\; 3 = 68719476736$ & $\emptyset$ \\
+\texttt{uniform\_bound\_pos} & $\forall r \in \N_0,\; 0 < (r+1)^{r^2+3r}$ & $\emptyset$ \\
+\texttt{coclass\_zero\_union} & $\forall j, m, r \in \N_0,\; m + 1 \le r \implies ((j-1)+(m+1)+(r-(m+1))) - (j-1) = r$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{quotient\_square\_vanishes\_threshold} & $\forall j \in \N_0,\; 4 \le j \implies j \le 2(j-2)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{quotient\_square\_fails\_at\_j3} & $\neg(3 \le 2(3-2))$ (failure of $2(j-2) \ge j$ at $j=3$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{coclass2\_comm\_normalize} & Over any \texttt{FieldOps} $K$: $\forall a, c \in K,\; c \ne 0 \implies$ basis change $\beta = -a c^{-1}$ maps $(a,a,c)$ to $(0,0,1)$ & $\emptyset$ \\
+\texttt{coclass2\_noncomm\_normalize} & Over any \texttt{FieldOps} $K$: $\forall a, b, c \in K,\; c \ne 0 \land b - a \ne 0 \implies$ basis change maps $(a,b,c)$ to $(0,1,1)$ & $\emptyset$ \\
+\texttt{gaussian\_congruence\_H\_to\_2I2} & $\forall i, j \in \mathrm{Fin}\; 2,\; (P^T H P)_{ij} = (2 I_2)_{ij}$ in $\Z[i]$ & $\{\texttt{propext}\}$ \\
+\texttt{gaussian\_det\_P} & $\det(P) = -2i$ in $\Z[i]$ & $\{\texttt{propext}\}$ \\
+\texttt{sum\_sq\_zero\_int} & $\forall u, v \in \Z,\; u^2 + v^2 = 0 \implies u = 0 \land v = 0$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{sum\_sq\_anisotropic\_mod3} & $\forall u, v \in \mathrm{Fin}\; 3,\; (u^2 + v^2) \bmod 3 = 0 \implies u = 0 \land v = 0$ & $\emptyset$ \\
+\texttt{sum\_sq\_anisotropic\_mod7} & $\forall u, v \in \mathrm{Fin}\; 7,\; (u^2 + v^2) \bmod 7 = 0 \implies u = 0 \land v = 0$ & $\emptyset$ \\
+\texttt{hyperbolic\_isotropic\_witness} & $\exists u, v \in \Z,\; (u \ne 0 \lor v \ne 0) \land 2 u v = 0$ & $\emptyset$ \\
+\texttt{signature\_pair\_injective} & $\forall r, s_1, s_2 \in \N_0,\; 2 s_1 \le r - 1 \land 2 s_2 \le r - 1 \land (\{r-1-s_1, s_1\} = \{r-1-s_2, s_2\}) \implies s_1 = s_2$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{det\_square\_class\_even} & $\forall d_P, d_M, d_{M'}, \lambda \in \Z,\; k \in \N_0,\; d_P^2 d_{M'} = \lambda^{2k} d_M \implies d_P^2 d_{M'} = (\lambda^k)^2 d_M$ (power-rewriting identity) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{integer\_congruence\_A1} & $\forall i, j \in \mathrm{Fin}\; 4,\; (P_1^T A_1 P_1)_{ij} = \diag(2,-2,2,-2)_{ij}$ in $\Z$ & $\{\texttt{propext}\}$ \\
+\texttt{integer\_congruence\_A2} & $\forall i, j \in \mathrm{Fin}\; 4,\; (P_2^T A_2 P_2)_{ij} = \diag(1,2,-2,-2)_{ij}$ in $\Z$ & $\{\texttt{propext}\}$ \\
+\texttt{integer\_congruence\_A3} & $\forall i, j \in \mathrm{Fin}\; 4,\; (P_3^T A_3 P_3)_{ij} = \diag(1,-1,1,-3)_{ij}$ in $\Z$ & $\{\texttt{propext}\}$ \\
+\texttt{det\_A1\_eq\_1} & $\det_4(A_1) = 1$ in $\Z$ & $\emptyset$ \\
+\texttt{det\_A2\_eq\_2} & $\det_4(A_2) = 2$ in $\Z$ & $\emptyset$ \\
+\texttt{det\_A3\_eq\_3} & $\det_4(A_3) = 3$ in $\Z$ & $\emptyset$ \\
+\texttt{det\_P1\_eq\_neg4} & $\det_4(P_1) = -4$ in $\Z$ & $\emptyset$ \\
+\texttt{det\_P2\_eq\_neg2} & $\det_4(P_2) = -2$ in $\Z$ & $\emptyset$ \\
+\texttt{det\_P3\_eq\_1} & $\det_4(P_3) = 1$ in $\Z$ & $\emptyset$ \\
 \bottomrule
 \end{tabular}
 \end{table}

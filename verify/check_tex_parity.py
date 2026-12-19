@@ -89,25 +89,14 @@ def main() -> int:
     for r_key in ["0", "1", "2", "3"]:
         assert t2_bounds[r_key] == vzf["uniform_bounds"]["uniform_bounds_r0_to_6"][r_key]
 
-    # 6. Verify all 27 Lean theorem names in AuditAxioms.lean are referenced in Table 4 (tab:lean)
+    # 6. Verify all 27 Lean theorem names in AuditAxioms.lean appear VERBATIM (unabbreviated) in Table 4 (tab:lean)
     audit_txt = open(AUDIT_PATH, "r", encoding="utf-8").read()
     audited_thms = re.findall(r"#print axioms CoclassResolution\.([A-Za-z0-9_]+)", audit_txt)
     assert len(audited_thms) == 27
     t4 = extract_table_body(tex, "tab:lean")
     t4_unescaped = t4.replace(r"\_", "_")
-    # Check each theorem base or suffix appears in tab:lean
     for thm in audited_thms:
-        if thm in t4_unescaped:
-            continue
-        # Handle grouped abbreviations like uniform_bound_r0, _r1, _r2, _r3
-        found_suffix = False
-        for pref in ["uniform_bound_", "sum_sq_anisotropic_", "integer_congruence_", "det_A", "det_P"]:
-            if thm.startswith(pref):
-                suf = "_" + thm.split("_")[-1]
-                if suf in t4_unescaped or thm[len(pref)-1:] in t4_unescaped:
-                    found_suffix = True
-                    break
-        assert found_suffix, f"Lean theorem {thm} missing from Table 4 (tab:lean)!"
+        assert thm in t4_unescaped, f"Lean theorem {thm} missing verbatim from Table 4 (tab:lean)!"
 
     print(json.dumps({
         "tex_documentclass_count": 1,

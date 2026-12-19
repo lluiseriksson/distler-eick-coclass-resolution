@@ -5,7 +5,7 @@
 
 ## Overview
 
-This repository accompanies the manuscript *"Finiteness and Field Dependence of Maximal Infinite Paths in Coclass Graphs of Finite Nilpotent Semigroups: Complete Resolution of Distler-Eick Conjecture I"* (`paper/main.tex`).
+This repository accompanies the manuscript *"Finiteness and Field Dependence of Maximal Infinite Paths in Coclass Graphs of Finite Nilpotent Semigroups"* (`paper/main.tex`).
 
 We unconditionally resolve both clauses of Distler and Eick's Conjecture I (*J. Algebra* 373, 2013, 491-501; arXiv:1208.4383) across all coclasses $r \in \mathbb{N}_0$ and all fields $K$:
 

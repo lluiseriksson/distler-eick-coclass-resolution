@@ -66,8 +66,9 @@ def test_r3_threshold_and_2x2_census():
 
 
 def test_negative_control_j3_fails_V_squared_separation():
-    """Adversarial negative control: at j = 3 (below the sharp threshold j >= 4),
-    (x^{j-2})^2 = x^2 != 0 in Q_3(M), so V(A)^2 has dimension 2 rather than 1!
+    """Adversarial negative control: at j = 3 (below the threshold j >= 4 for the
+    V(A)^2 one-dimensional extraction argument of Proposition 5.1), (x^{j-2})^2 = x^2 != 0
+    and x A^2 = 0 in Q_3(M), so V(A) = A and V(A)^2 has dimension 2 rather than 1.
     """
     r, j, p = 3, 3, 3
     dim_q = (j - 1) + r  # 2 + 3 = 5: x^1, x^2, a1, a2, z
